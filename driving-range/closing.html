@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightly closing checklist</title>
+<meta name="claude:search" content="End-of-day closing checklist for a golf course practice and teaching area. Staff enter the date, their name and shift, tick off 21 closing tasks with a progress bar, add notes, and send the finished report by email. Scarlet and black university golf course styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tutorial.css">
+<style>
+.ch{background:var(--blk);color:#fff;padding:32px 0 28px}.ch h1{font-size:clamp(32px,5vw,48px)}.ch p{color:#d0d0d0;max-width:62ch;margin:0}
+.form{max-width:780px;margin:0 auto}
+.meta2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.fld{display:flex;flex-direction:column;gap:6px}.fld b{font-size:15px}
+.fld input,textarea{font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:48px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fld input:focus,textarea:focus{outline:none;border-color:var(--sc)}
+.shift{display:flex;gap:8px;margin:6px 0 22px}.shift button{flex:1;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}.shift button[aria-pressed=true]{background:var(--sc);border-color:var(--sc);color:#fff}
+.grp{margin:22px 0 6px;font-size:14px;font-weight:700;color:var(--mut)}
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.cl label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.cl input{width:24px;height:24px;accent-color:var(--sc);margin:1px 0 0}
+.cl label:has(input:checked){background:light-dark(#eef8f1,#10241a);border-color:#9fd2ae}.cl label:has(input:checked) .t{text-decoration:line-through;color:var(--mut)}
+.cl .how{display:inline-block;margin-top:4px;font-size:14px;font-weight:700}
+.prog{position:sticky;top:8px;z-index:4;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline}.prog b{font-size:22px}.prog b span{color:var(--sc)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--sc);width:0;transition:width .3s}
+.rcp{display:grid;gap:6px;margin:8px 0 18px}.rcp div{display:flex;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:15px}.rcp span{color:var(--mut);margin-left:auto}
+.go{width:100%;background:var(--sc);color:#fff;border:0;font-weight:700;font-size:18px;min-height:52px;margin-top:16px}
+.alert{display:none;background:light-dark(#fff8e6,#2a2210);border:1px solid #e0b400;border-radius:8px;padding:10px 12px;margin-top:10px}
+#sum{display:none}.ok{text-align:center;padding:10px 0 4px}.ok h2{margin:10px 0 4px}
+.pre{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px;white-space:pre-wrap;font:14px/1.55 ui-monospace,Consolas,monospace;max-height:340px;overflow:auto;margin:12px 0}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.btns button{min-height:50px;font-weight:700;border:2px solid var(--sc)}.btns .m{background:var(--sc);color:#fff}.btns .c{background:var(--bg);color:var(--ink)}
+.back{width:100%;margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+@media(max-width:560px){.meta2,.btns{grid-template-columns:minmax(0,1fr)}.rcp span{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="rugc-logo-h.png" alt="Rutgers University Golf Course" width="1049" height="240"></a>
+<nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="closing.html" aria-current="page">Closing checklist</a><a href="fixes.html">Fix-it guides</a><a href="picker.html">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a><a href="hauler.html">Hauler</a></nav></div></header>
+
+<section class="ch"><div class="wrap">
+<h1>Practice &amp; Teaching Area: nightly closing checklist</h1>
+<p>Work down the list at the end of every shift, then send the report. Your ticks are saved on this device until you send, so a refresh won't lose them.</p>
+</div></section>
+
+<section style="padding-top:28px"><div class="wrap form">
+<div id="frm">
+<div class="meta2">
+<label class="fld"><b>Date</b><input type="date" id="dt"></label>
+<label class="fld"><b>Staff name</b><input type="text" id="nm" placeholder="Your name" autocomplete="name"></label>
+</div>
+<b>Shift</b>
+<div class="shift" role="group" aria-label="Shift"><button type="button" data-s="AM" aria-pressed="false">AM shift</button><button type="button" data-s="PM" aria-pressed="false">PM shift</button></div>
+
+<div class="prog"><div class="row"><span class="mut">Completion</span><b><span id="dn">0</span> / <span id="tt">21</span></b></div><div class="bar"><i id="fill"></i></div></div>
+<div id="list"></div>
+<button type="button" class="reset" id="clr">Clear all ticks</button>
+
+<h3 style="margin-top:28px">Report goes to</h3>
+<div class="rcp">
+<div><b>Lisa Jensen</b><span>Lisa.Jensen@rutgers.edu</span></div>
+<div><b>Anthony Hrabar</b><span>Anthony.Hrabar@rutgers.edu</span></div>
+<div><b>Robert Carita</b><span>Robert.carita@rutgers.edu</span></div>
+</div>
+<label class="fld"><b>Notes (optional)</b><textarea id="nt" placeholder="Anything broken, low on supplies, or to follow up tomorrow…"></textarea></label>
+<button type="button" class="go" id="rev">Review and send report</button>
+<div class="alert" id="al" role="alert"></div>
+</div>
+
+<div id="sum">
+<div class="ok"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#eef8f1" stroke="#1b8a3a" stroke-width="2"/><path d="M16 29 l8 8 16 -18" stroke="#1b8a3a" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h2>Report ready</h2><p class="mut">Tap "Open email" and press Send. If your email app doesn't open, copy the report and paste it into an email to the three managers.</p></div>
+<div class="btns"><button type="button" class="m" id="mail">Open email</button><button type="button" class="c" id="copy">Copy report</button></div>
+<p class="note" id="cmsg" aria-live="polite"></p>
+<div class="pre" id="pv"></div>
+<button type="button" class="back" id="bk">← Go back and edit</button>
+</div>
+</div></section>
+
+<footer><div class="wrap"><img src="rugc-logo-v-white.png" alt="Rutgers University Golf Course" width="271" height="388" style="height:56px;width:auto;display:block"><span>Rutgers University Golf Course · Practice &amp; Teaching Area · Nightly operations</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const G=[
+["Teaching area and building",[
+ ["Bring in any teaching equipment that may have been left out in the teaching area"],
+ ["Sweep the floor in the PT building and mop the floor underneath the ball tray and cleaner. Pick up any deer scat with a dust broom and throw it in the woods — do NOT throw it on the rocks by the pump at the back door"],
+ ["Empty all garbage cans (inside the building, behind the stalls, and inside the Golf Team area)"],
+ ["Put back any supplies that were used during the day"],
+ ["Clean the top of the bench"],
+ ["Break down any cardboard boxes and store them on the shelf"]]],
+["Hitting stalls and mats",[
+ ["Check the condition of the mats and rotate them 1/4 turn in the rubber mat if they show heavy wear"],
+ ["Check the condition of the hitting panels and replace as needed; also seat them in the mat base"],
+ ["Straighten and properly set mats into each depression in the rubber base"],
+ ["Make sure all the mats have two heights of rubber tees"],
+ ["Ask customers to empty balls into the ball holder, and retrieve their baskets and any loose baskets"],
+ ["Pick up extra balls in trays and give them to other patrons or put them in the hopper"],
+ ["Put the metal bucket stand and buckets in the garage together — do NOT remove buckets from the stand and leave the stand outside overnight"]]],
+["Ball machines and picker",[
+ ["Remove tokens from both ball dispensers and turn off the machine at the toggle switch — deliver tokens to the pro shop front desk","fixes.html#dispenser-token-tray","How to empty the token tray"],
+ ["Remove the drain hose and hang it on the ball washer","washer.html#parts-map","Washer parts"],
+ ["Park the range picker pointing out toward the back of the range, away from the PT building","picker.html#parts-map","Picker parts"],
+ ["Disconnect the range picker from the cart and back the cart into the building","hauler.html#parts-map","Hauler hitch"]]],
+["Lock up",[
+ ["Close the garage door and make sure the entrance door closes and locks"],
+ ["Lock the bathroom doors"],
+ ["Pull the set of chains across by the parking lot"],
+ ["Pull the gate across the ball machine and lock the top lock"]]]
+];
+const ITEMS=G.flatMap(g=>g[1]);const TOTAL=ITEMS.length;$('#tt').textContent=TOTAL;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=ld('close-state');if(!S||S.date!==today())S={date:today(),ticks:{},shift:'',name:(S&&S.name)||'',notes:''};
+$('#dt').value=S.date;$('#nm').value=S.name;$('#nt').value=S.notes;
+let n=0;
+$('#list').innerHTML=G.map(g=>`<div class="grp">${g[0]}</div><ul class="cl">${g[1].map(it=>{const i=n++;return `<li><label><input type="checkbox" data-i="${i}" ${S.ticks[i]?'checked':''}><span><span class="t">${it[0]}</span>${it[1]?`<br><a class="how" href="${it[1]}">${it[2]} →</a>`:''}</span></label></li>`}).join('')}</ul>`).join('');
+const prog=()=>{const d=Object.values(S.ticks).filter(Boolean).length;$('#dn').textContent=d;$('#fill').style.width=Math.round(d/TOTAL*100)+'%'};
+const shift=()=>document.querySelectorAll('.shift button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.shift));
+prog();shift();
+$('#list').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;S.ticks[i]=e.target.checked;sv('close-state',S);prog()});
+document.querySelector('.shift').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.shift=b.dataset.s;sv('close-state',S);shift()});
+$('#nm').addEventListener('input',e=>{S.name=e.target.value;sv('close-state',S)});
+$('#nt').addEventListener('input',e=>{S.notes=e.target.value;sv('close-state',S)});
+$('#clr').addEventListener('click',()=>{S.ticks={};sv('close-state',S);document.querySelectorAll('#list input').forEach(c=>c.checked=false);prog()});
+let mailto='',body='';
+$('#rev').addEventListener('click',()=>{
+ const al=$('#al');al.style.display='none';const name=$('#nm').value.trim();
+ if(!name){al.textContent='Enter your name before sending.';al.style.display='block';$('#nm').focus();return}
+ if(!S.shift){al.textContent='Pick AM or PM shift before sending.';al.style.display='block';return}
+ const dv=$('#dt').value;const fd=dv?new Date(dv+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'Not specified';
+ const done=[],miss=[];ITEMS.forEach((it,i)=>(S.ticks[i]?done:miss).push((S.ticks[i]?'  [x] ':'  [ ] ')+it[0]));
+ const c=done.length,pct=Math.round(c/TOTAL*100),sep='------------------------------------------------',notes=$('#nt').value.trim();
+ const subject='Nightly Checklist - '+fd+' ('+S.shift+' Shift)';
+ let p=['RUTGERS UNIVERSITY GOLF COURSE','Practice & Teaching Area - Nightly Checklist',sep,'Date:         '+fd,'Shift:        '+S.shift,'Submitted by: '+name,'Completion:   '+c+'/'+TOTAL+' ('+pct+'%)',sep];
+ if(done.length)p=p.concat(['COMPLETED:'],done);if(miss.length)p=p.concat(['','NOT COMPLETED:'],miss);p.push(sep);
+ if(notes)p.push('NOTES: '+notes,sep);
+ p.push(c===TOTAL?'All '+TOTAL+' items completed. - '+name:(TOTAL-c)+' item(s) not completed. - '+name);
+ body=p.join('\n');
+ mailto='mailto:Lisa.Jensen@rutgers.edu,Anthony.Hrabar@rutgers.edu,Robert.carita@rutgers.edu?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ $('#pv').textContent=body;$('#frm').style.display='none';$('#sum').style.display='block';scrollTo(0,0)});
+$('#bk').addEventListener('click',()=>{$('#sum').style.display='none';$('#frm').style.display='block';scrollTo(0,0)});
+$('#mail').addEventListener('click',()=>{if(mailto)location.href=mailto;$('#cmsg').textContent='If nothing opened, use Copy report.'});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(body);$('#cmsg').textContent='Copied. Paste it into an email to the three managers.'}catch(e){$('#cmsg').textContent='Copy was blocked: select the report text below and copy it by hand.'}});
+}
+</script>
+</body>
+</html>

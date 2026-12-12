@@ -38,7 +38,7 @@
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="rugc-logo-h.png" alt="Rutgers University Golf Course" width="1049" height="240"></a>
-<nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="fixes.html" aria-current="page">Fix-it guides</a><a href="picker.html">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a><a href="hauler.html">Hauler</a></nav></div></header>
+<nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="closing.html">Closing checklist</a><a href="fixes.html" aria-current="page">Fix-it guides</a><a href="picker.html">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a><a href="hauler.html">Hauler</a></nav></div></header>
 
 <section class="fh"><div class="wrap">
 <h1>Fix-it guides</h1>
@@ -163,9 +163,9 @@ parts:"",src:"Range Servant elevator manual, monthly maintenance.",tut:"elevator
 {id:"dispenser-token-jam",m:"dispenser",t:"Token stuck or not registering",lv:1,min:10,tools:"Control box key",kw:"token stuck jam not working rejected no balls",safe:"Disconnect power before opening the control box.",
 st:[["Make it safe",OFF_D],["Open the control box","Use the control box key."],["Empty the token tray","A full tray backs tokens up into the acceptor."],["Clear the acceptor","Remove any stuck token, coin or debris."],["Test","Close up, reconnect and drop a token."],["Still not registering","The token switch must be wired normally open. That's an electrician or Range Servant job."]],
 parts:"108600 token chute · 109410 token box",src:"Range Servant Ultima manual. Clearing steps are standard practice; the manual has none.",tut:"dispenser.html#fix"},
-{id:"dispenser-token-tray",m:"dispenser",t:"Empty the token tray",lv:2,min:5,tools:"Control box key",kw:"token tray full collect cash",safe:"",
-st:[["Open the control box","Manager only: the tray holds the day's tokens."],["Lift out the collecting tray",""],["Count and record the tokens","Follow the course's cash-handling routine."],["Refit and lock",""]],
-parts:"",src:"Range Servant Ultima manual: tokens fall into the plastic collecting tray.",tut:"dispenser.html#parts-map"},
+{id:"dispenser-token-tray",m:"dispenser",t:"Nightly: empty the token trays",lv:0,min:10,tools:"Control box key",kw:"token tray empty collect closing nightly toggle switch",safe:"",
+st:[["Open each control box","Both dispensers have their own tokens to collect."],["Lift out the collecting tray","Tip the tokens into a bag or cup."],["Turn the machine off","Use the toggle switch."],["Refit the tray and lock up",""],["Deliver the tokens","Take them to the pro shop front desk."]],
+parts:"",src:"Our nightly closing checklist; the Range Servant Ultima manual describes the collecting tray.",tut:"closing.html"},
 {id:"dispenser-ball-jam",m:"dispenser",t:"Token taken, no balls coming out",lv:1,min:20,tools:"10 mm wrench and socket",kw:"no balls jam belt red light",safe:"Disconnect power before opening the front.",
 st:[["Check the red light","Red on the board means it took the token and is trying to dispense."],["Is that side empty?","An empty side can't dispense. Is the elevator filling it?"],["Make it safe",OFF_D],["Open the front","Unlock the service latch and remove the front panel."],["Clear the jam","Remove damaged balls or stones at the bottom of the belt."],["Check the belt","Loose or slipping: do the belt tension guide on the dispenser page."],["Close up and test","Drop a token and count."]],
 parts:"",src:"Range Servant Ultima manual and service sheets.",tut:"dispenser.html#service"},
