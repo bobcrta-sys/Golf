@@ -150,6 +150,19 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px}button:focu
 </div></section>
 
 <style>
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.gal a{display:block;background:var(--pan,#f4f4f4);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;border:1px solid var(--line,#ddd)}
+.gal a:hover{border-color:#CC0033}.gal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.gal span{display:block;padding:8px 10px;font-size:14px;line-height:1.35}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="photos"><div class="wrap">
+<h2>Our washer, close up</h2>
+<p class="mut">Photos of our own RS-Revolution washer. Tap any photo to open it full size.</p>
+<div class="gal"><a href="elev-room.jpg" target="_blank" rel="noopener"><img src="elev-room.jpg" width="1050" height="1400" alt="The ball room: washer inlet ramp and grate in front, elevator behind" loading="lazy"><span>The ball room: washer inlet ramp and grate in front, elevator behind</span></a><a href="wash-breaker.jpg" target="_blank" rel="noopener"><img src="wash-breaker.jpg" width="1050" height="1400" alt="Eaton motor breaker switch, model CI-K2-PKZ0-GR" loading="lazy"><span>Eaton motor breaker switch, model CI-K2-PKZ0-GR</span></a><a href="wash-breaker2.jpg" target="_blank" rel="noopener"><img src="wash-breaker2.jpg" width="1050" height="1400" alt="The same breaker switch with the handle turned" loading="lazy"><span>The same breaker switch with the handle turned</span></a><a href="wash-solenoid.jpg" target="_blank" rel="noopener"><img src="wash-solenoid.jpg" width="1050" height="1400" alt="Water solenoid valve; the blue coil is marked HS3YN02, 120 V" loading="lazy"><span>Water solenoid valve; the blue coil is marked HS3YN02, 120 V</span></a><a href="wash-drawer.jpg" target="_blank" rel="noopener"><img src="wash-drawer.jpg" width="1400" height="1050" alt="Drawer under the washer drum; empty it of sludge and grit" loading="lazy"><span>Drawer under the washer drum; empty it of sludge and grit</span></a></div>
+</div></section>
+
+<style>
 .fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px}
 .syms{display:grid;gap:8px;align-content:start}
 .syms button{text-align:left;background:var(--pan);border:2px solid var(--line);color:var(--ink);padding:12px 14px;font-weight:600}
