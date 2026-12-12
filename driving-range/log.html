@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log maintenance work</title>
+<meta name="claude:search" content="Staff maintenance log for driving range equipment: choose the machine, tick the care tasks done from that machine's checklist, note other work and parts, and email the entry to the operations manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tutorial.css">
+<link rel="stylesheet" href="forms.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="rugc-logo-h.png" alt="Rutgers University Golf Course" width="1049" height="240"></a>
+<nav class="eq" aria-label="Site"><a href="index.html">All tutorials</a><a href="opening.html">Opening</a><a href="closing.html">Closing</a><a href="log.html" aria-current="page">Log work</a><a href="report.html">Report a problem</a><a href="stop.html">Stop &amp; call</a><a href="fixes.html">Fix-it guides</a><a href="picker.html">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a><a href="hauler.html">Hauler</a></nav></div></header>
+
+<section class="ch"><div class="wrap">
+<h1>Log maintenance work</h1>
+<p>Did a care task, a fix or a check? Log it here so Robert has a record of what was done, when and by whom. Each entry is emailed to him.</p>
+</div></section>
+
+<section style="padding-top:28px"><div class="wrap form">
+<div id="frm">
+<div class="meta2">
+<label class="fld"><b>Machine</b><select id="mc"><option value="">Choose…</option><option value="picker">Range picker</option><option value="washer">Ball washer</option><option value="elevator">Ball elevator</option><option value="dispenser">Ball dispenser</option><option value="hauler">Cushman Hauler</option></select></label>
+<label class="fld"><b>Date</b><input type="date" id="dt"></label>
+</div>
+<label class="fld" style="margin-bottom:6px"><b>Your name</b><input type="text" id="nm" placeholder="Your name" autocomplete="name"></label>
+<div id="tasks"><p class="mut" style="margin-top:18px">Choose a machine to see its maintenance tasks.</p></div>
+<label class="fld" style="margin-top:18px"><b>Other work done (optional)</b><textarea id="ot" placeholder="e.g. replaced inner tube on center castor, tightened two A-frame bolts"></textarea></label>
+<label class="fld" style="margin-top:14px"><b>Parts used or needed (optional)</b><input type="text" id="pt2" placeholder="e.g. 1 locknut 02102 used, need more"></label>
+<button type="button" class="go" id="rev">Review and send log entry</button>
+<div class="alert" id="al" role="alert"></div>
+<div class="hist" id="hist"></div>
+</div>
+<div id="sum">
+<div class="ok"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#eef8f1" stroke="#1b8a3a" stroke-width="2"/><path d="M16 29 l8 8 16 -18" stroke="#1b8a3a" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h2>Log entry ready</h2><p class="mut">Tap "Open email" and press Send. If your email app doesn't open, tap Copy and paste it into an email to Robert Carita (Robert.carita@rutgers.edu).</p></div>
+<div class="btns"><button type="button" class="m" id="mail">Open email</button><button type="button" class="c" id="copy">Copy</button></div>
+<p class="note" id="cmsg" aria-live="polite"></p>
+<div class="pre" id="pv"></div>
+<button type="button" class="back" id="bk">← Go back and edit</button>
+</div>
+</div></section>
+
+<footer><div class="wrap"><img src="rugc-logo-v-white.png" alt="Rutgers University Golf Course" width="271" height="388" style="height:56px;width:auto;display:block"><span>Rutgers University Golf Course · Driving range staff tools</span><span>Range Servant support: 800-878-8050</span></div></footer>
+<script>
+{
+const TO='Robert Carita';const CARE={"picker": [{"t": "After every run", "i": ["Remove stones, broken balls and pinecones from between the discs", "Empty all six baskets", "Look over discs, baskets and connecting rods for damage"]}, {"t": "Weekly", "i": ["Put a wrench on all 10 A-frame bolts; tighten any that turn", "Replace any locknut that spins on by hand", "Look for cracked welds, bent tubes and oval bolt holes on the A-frame"]}, {"t": "Monthly", "i": ["Hose down the baskets and rollers to remove gravel and sand", "If synthetic fertilizer was applied, wash the whole machine", "Check front tire pressure (max 35 psi)"]}, {"t": "Each season", "i": ["Check that the locking nuts are tight", "Inspect the vibration damper and every disc; replace cracked ones", "Lubricate nuts and bolts; replace any rusted ones", "Grease all fittings (list below)", "Clean thoroughly before winter storage; store frost-free"]}], "washer": [{"t": "Each use", "i": ["Start the washer before adding balls", "Keep the hopper at or under 800 balls", "Run it until every ball is out before switching off"]}, {"t": "Weekly", "i": ["Pull out and dump the catch drawer", "Check the drain pipe is fully on the dirt box", "Look for leaks at hose fittings"]}, {"t": "Monthly", "i": ["Remove the ball tray", "Loosen the screws joining the upper and lower housing", "Clean inside, then reassemble"]}, {"t": "Every 90 days", "i": ["Remove the two 13 mm bolts and open the washer", "Clear debris, comb and rinse the brush", "Check both sprays; clean nozzles with a 6 mm Allen key", "Measure the brush gap (replace past 35\u201337 mm)"]}, {"t": "Each season", "i": ["Remove and clean the dirt filter", "Check the gearbox oil level and top up", "Check the breaker's yellow dial is on 8", "Check all six feet are bolted down"]}], "elevator": [{"t": "Each day", "i": ["Check the dispenser isn't full before starting", "Watch the first balls go up: belt centered, no slipping", "Make sure only clean, undamaged balls go in"]}, {"t": "Monthly", "i": ["Check the belt is tight", "Check the belt runs straight; adjust at the bottom bolts", "Check the ball duct and elevator mounting screws"]}, {"t": "Each season", "i": ["Clean the photo cell that monitors the ball level", "Remove dirt and grass from the conveyor belt", "Remove dirt and grass from the ball tray"]}], "dispenser": [{"t": "Each day", "i": ["Test a token on each side; count the balls", "Check balls going in are clean and undamaged", "Check the token tray isn't nearly full"]}, {"t": "Monthly", "i": ["Wipe both photocells with pure alcohol", "Clean and dry the ball duct and belts", "Lubricate locks and hinges", "Check belt tension and centering"]}, {"t": "Each season", "i": ["Empty the machine", "Remove worn balls, stones and grit", "Tighten the grid bolts", "Lubricate the linking arms"]}], "hauler": [{"t": "Before each use", "i": ["Brake pedal works; park brake holds on a hill", "Reverse warning sounds", "Tire pressure and condition look right", "Accelerator moves smoothly and returns", "No loose or missing hardware", "Battery terminals clean and tight"]}, {"t": "Daily / weekly", "i": ["Tires: cuts, wear, pressure", "Wheels: bent rims, loose or missing lug nuts", "Clean debris from the blower housing and fins", "Check engine oil (don't overfill)", "Starter/generator belt: tension, wear, cracks"]}, {"t": "Monthly (20 hours)", "i": ["Wiring: loose connections, broken insulation", "Accelerator and choke cables move freely (don't oil cables)", "Brake performance test", "Park brake check and adjust", "Engine: unusual noise, vibration or leaks"]}, {"t": "Quarterly (60 hours)", "i": ["Clean the cooling fan", "Steering and tie-rod linkages: play or damage", "Rear axle: leaks, loose hardware", "Front axle and wheel alignment", "Shocks and springs: loose hardware, cracks", "Coil and spark plug wires"]}]};
+const $=s=>document.querySelector(s);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=v=>v?new Date(v+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'Not specified';
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const MN={picker:'Range picker',washer:'Ball washer',elevator:'Ball elevator',dispenser:'Ball dispenser',hauler:'Cushman Hauler',other:'Other / building'};
+const qm=new URLSearchParams(location.search).get('m');
+let mailto='',body='';
+const showSum=(to,subject,b)=>{body=b;mailto='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(b);$('#pv').textContent=b;$('#frm').style.display='none';$('#sum').style.display='block';scrollTo(0,0)};
+const warn=(t,el)=>{const a=$('#al');a.textContent=t;a.style.display='block';if(el)el.focus()};
+$('#bk').addEventListener('click',()=>{$('#sum').style.display='none';$('#frm').style.display='block';scrollTo(0,0)});
+$('#mail').addEventListener('click',()=>{if(mailto)location.href=mailto;$('#cmsg').textContent='If nothing opened, use Copy.'});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(body);$('#cmsg').textContent='Copied. Paste it into an email to '+TO+'.'}catch(e){$('#cmsg').textContent='Copy was blocked: select the text below and copy it by hand.'}});
+const SEP='------------------------------------------------';
+
+$('#dt').value=today();const nm0=ld('rep-name');if(nm0)$('#nm').value=nm0;
+const draw=()=>{const m=$('#mc').value;if(!m||!CARE[m]){$('#tasks').innerHTML='<p class="mut" style="margin-top:18px">Choose a machine to see its maintenance tasks.</p>';return}
+ let n=0;$('#tasks').innerHTML='<p class="mut" style="margin:18px 0 0">Tick everything you did. The lists match the Care section on the '+MN[m].toLowerCase()+' page.</p>'+CARE[m].map(g=>`<div class="grp">${g.t}</div><ul class="cl">${g.i.map(t=>`<li><label><input type="checkbox" data-g="${g.t}" value="${t.replace(/"/g,'&quot;')}"><span class="t">${t}</span></label></li>`).join('')}</ul>`).join('')};
+if(qm&&MN[qm]&&qm!=='other')$('#mc').value=qm;draw();
+$('#mc').addEventListener('change',draw);
+const hist=()=>{const h=ld('log-hist')||[];$('#hist').innerHTML=h.length?'<h3>Sent from this device</h3><ul>'+h.slice(0,10).map(x=>`<li>${x}</li>`).join('')+'</ul>':''};hist();
+$('#rev').addEventListener('click',()=>{$('#al').style.display='none';
+ const m=$('#mc').value,n=$('#nm').value.trim(),ot=$('#ot').value.trim(),pu=$('#pt2').value.trim();
+ if(!m)return warn('Choose the machine.',$('#mc'));if(!n)return warn('Enter your name.',$('#nm'));
+ const ck=[...document.querySelectorAll('#tasks input:checked')];
+ if(!ck.length&&!ot)return warn('Tick at least one task, or describe the work under "Other work done".');
+ sv('rep-name',n);const fd=fmt($('#dt').value);
+ let b=['RUTGERS UNIVERSITY GOLF COURSE','Driving range - Maintenance log',SEP,'Machine:      '+MN[m],'Date:         '+fd,'Done by:      '+n,SEP];
+ let g='';ck.forEach(c=>{if(c.dataset.g!==g){g=c.dataset.g;b.push((b[b.length-1]===SEP?'':'\n')+g.toUpperCase()+':')}b.push('  [x] '+c.value)});
+ if(ot)b.push('','OTHER WORK: '+ot);if(pu)b.push('PARTS: '+pu);b.push(SEP,ck.length+' task(s) logged. - '+n);
+ const h=ld('log-hist')||[];h.unshift(fd.replace(/^\w+, /,'')+' · '+MN[m]+' · '+ck.length+' task(s) · '+n);sv('log-hist',h.slice(0,20));
+ showSum('Robert.carita@rutgers.edu','Maintenance log: '+MN[m]+' - '+fd,b.join('\n'))});
+
+}
+</script>
+</body>
+</html>

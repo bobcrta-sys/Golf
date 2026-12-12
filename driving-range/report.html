@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a problem</title>
+<meta name="claude:search" content="Staff form for reporting a broken or misbehaving driving range machine: pick the machine, say whether it can still be used, describe the problem and email the report with a photo to the operations manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tutorial.css">
+<link rel="stylesheet" href="forms.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="rugc-logo-h.png" alt="Rutgers University Golf Course" width="1049" height="240"></a>
+<nav class="eq" aria-label="Site"><a href="index.html">All tutorials</a><a href="opening.html">Opening</a><a href="closing.html">Closing</a><a href="log.html">Log work</a><a href="report.html" aria-current="page">Report a problem</a><a href="stop.html">Stop &amp; call</a><a href="fixes.html">Fix-it guides</a><a href="picker.html">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a><a href="hauler.html">Hauler</a></nav></div></header>
+
+<section class="ch"><div class="wrap">
+<h1>Report a problem</h1>
+<p>Something broken, leaking, noisy or not right? Tell Robert here. It takes a minute, and he can order parts before the problem gets worse.</p>
+</div></section>
+
+<section style="padding-top:28px"><div class="wrap form">
+<div id="frm">
+<div class="meta2">
+<label class="fld"><b>Machine</b><select id="mc"><option value="">Choose…</option><option value="picker">Range picker</option><option value="washer">Ball washer</option><option value="elevator">Ball elevator</option><option value="dispenser">Ball dispenser</option><option value="hauler">Cushman Hauler</option><option value="other">Other / building</option></select></label>
+<label class="fld"><b>Your name</b><input type="text" id="nm" placeholder="Your name" autocomplete="name"></label>
+</div>
+<b>Can it still be used?</b>
+<div class="opts3" role="group" aria-label="Status" id="stt"><button type="button" data-s="Still working fine" aria-pressed="false">Yes, it's fine for now</button><button type="button" data-s="Working, but badly" aria-pressed="false">Working, but badly</button><button type="button" data-s="STOPPED and tagged out" aria-pressed="false">No: stopped and tagged out</button></div>
+<label class="fld"><b>What's wrong?</b><textarea id="wh" placeholder="What happened, what you saw or heard, and anything you already tried"></textarea></label>
+<label class="fld" style="margin-top:14px"><b>Where on the machine? (optional)</b><input type="text" id="wr" placeholder="e.g. left gang castor, washer drawer, dispenser chute"></label>
+<div class="tip"><b>Add a photo.</b> When your email opens, attach a photo of the problem from your phone before you press Send. A photo is often all Robert needs to order the right part.</div>
+<p class="mut" style="font-size:15px">If it isn't safe to use, stop now and follow <a href="stop.html">Stop &amp; call</a> before you send this.</p>
+<button type="button" class="go" id="rev">Review and send report</button>
+<div class="alert" id="al" role="alert"></div>
+</div>
+<div id="sum">
+<div class="ok"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#eef8f1" stroke="#1b8a3a" stroke-width="2"/><path d="M16 29 l8 8 16 -18" stroke="#1b8a3a" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h2>Report ready</h2><p class="mut">Tap "Open email" and press Send. If your email app doesn't open, tap Copy and paste it into an email to Robert Carita (Robert.carita@rutgers.edu). Don't forget to attach your photo.</p></div>
+<div class="btns"><button type="button" class="m" id="mail">Open email</button><button type="button" class="c" id="copy">Copy</button></div>
+<p class="note" id="cmsg" aria-live="polite"></p>
+<div class="pre" id="pv"></div>
+<button type="button" class="back" id="bk">← Go back and edit</button>
+</div>
+</div></section>
+
+<footer><div class="wrap"><img src="rugc-logo-v-white.png" alt="Rutgers University Golf Course" width="271" height="388" style="height:56px;width:auto;display:block"><span>Rutgers University Golf Course · Driving range staff tools</span><span>Range Servant support: 800-878-8050</span></div></footer>
+<script>
+{
+const TO='Robert Carita';
+const $=s=>document.querySelector(s);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=v=>v?new Date(v+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'Not specified';
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const MN={picker:'Range picker',washer:'Ball washer',elevator:'Ball elevator',dispenser:'Ball dispenser',hauler:'Cushman Hauler',other:'Other / building'};
+const qm=new URLSearchParams(location.search).get('m');
+let mailto='',body='';
+const showSum=(to,subject,b)=>{body=b;mailto='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(b);$('#pv').textContent=b;$('#frm').style.display='none';$('#sum').style.display='block';scrollTo(0,0)};
+const warn=(t,el)=>{const a=$('#al');a.textContent=t;a.style.display='block';if(el)el.focus()};
+$('#bk').addEventListener('click',()=>{$('#sum').style.display='none';$('#frm').style.display='block';scrollTo(0,0)});
+$('#mail').addEventListener('click',()=>{if(mailto)location.href=mailto;$('#cmsg').textContent='If nothing opened, use Copy.'});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(body);$('#cmsg').textContent='Copied. Paste it into an email to '+TO+'.'}catch(e){$('#cmsg').textContent='Copy was blocked: select the text below and copy it by hand.'}});
+const SEP='------------------------------------------------';
+
+let st='';const S=ld('rep-name');if(S)$('#nm').value=S;
+if(qm&&MN[qm])$('#mc').value=qm;
+$('#stt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st=b.dataset.s;document.querySelectorAll('#stt button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#rev').addEventListener('click',()=>{$('#al').style.display='none';
+ const m=$('#mc').value,n=$('#nm').value.trim(),w=$('#wh').value.trim(),wr=$('#wr').value.trim();
+ if(!m)return warn('Choose the machine.',$('#mc'));if(!n)return warn('Enter your name.',$('#nm'));
+ if(!st)return warn('Say whether it can still be used.');if(!w)return warn("Describe what's wrong.",$('#wh'));
+ sv('rep-name',n);const now=new Date();
+ const b=['RUTGERS UNIVERSITY GOLF COURSE','Driving range - Problem report',SEP,'Machine:      '+MN[m],'Status:       '+st,'Reported by:  '+n,'When:         '+now.toLocaleString('en-US',{dateStyle:'full',timeStyle:'short'}),wr?'Where:        '+wr:'',SEP,"WHAT'S WRONG:",w,SEP,'(Photo attached if taken.)'].filter(x=>x!=='').join('\n');
+ showSum('Robert.carita@rutgers.edu',(st.startsWith('STOPPED')?'URGENT - ':'')+'Problem report: '+MN[m]+' - '+st,b)});
+
+}
+</script>
+</body>
+</html>
