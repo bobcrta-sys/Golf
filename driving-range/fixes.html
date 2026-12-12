@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix-it guides</title>
+<meta name="claude:search" content="Searchable library of short step-by-step fix-it guides for driving range equipment: ball picker, ball washer, ball elevator and token ball dispenser. Staff filter by machine or skill level, open a guide, tick off each step and see when to call the manufacturer. Scarlet and black university golf course styling, like a maintenance help desk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tutorial.css">
+<style>
+.fh{background:var(--blk);color:#fff;padding:36px 0 30px}.fh h1{font-size:clamp(34px,5vw,52px)}.fh p{color:#d0d0d0;max-width:62ch}
+.sbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.sbar input{flex:1 1 320px;font-size:18px;padding:12px 14px;border-radius:10px;border:0;min-height:52px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chips button{background:#222;color:#ddd;border:1px solid #444;padding:6px 14px;font-weight:700;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--sc);border-color:var(--sc);color:#fff}
+.lib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:start}
+.list{display:grid;gap:8px;max-height:calc(100vh - 140px);overflow:auto;position:sticky;top:60px;padding-right:4px}
+.gi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--pan);border:2px solid transparent;color:var(--ink);padding:10px 12px}
+.gi[aria-current=true]{border-color:var(--sc);background:var(--bg)}
+.gi .tag{font-size:12px;font-weight:700;color:#fff;background:var(--blk);border-radius:4px;padding:2px 7px}
+.gi b{display:block;font-size:16px}.gi small{color:var(--mut);font-size:13px}
+.lv0{background:#1b8a3a!important}.lv1{background:#c98a00!important}.lv2{background:var(--sc)!important}
+.det{background:var(--pan);border-radius:14px;padding:22px}
+.det h2{font-size:clamp(26px,3.6vw,36px)}
+.dm{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.dm span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:15px}
+.sl{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.sl li{background:var(--bg);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line)}
+.sl input{width:26px;height:26px;accent-color:var(--sc);margin:2px 0 0}
+.sl li:has(input:checked){opacity:.6}.sl li:has(input:checked) b{text-decoration:line-through}
+.sl b{display:block}.sl img{width:100%;max-width:260px;border-radius:8px;margin-top:8px;display:block}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--sc);width:0;transition:width .2s}
+.esc{background:var(--blk);color:#fff;border-radius:10px;padding:14px 16px;margin-top:14px}.esc a{color:#ff7a99}
+.done{background:#1b8a3a;color:#fff;border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:700}
+.empty{color:var(--mut);padding:20px}
+@media(max-width:860px){.lib{grid-template-columns:minmax(0,1fr)}.list{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><b>R</b> Rutgers University Golf Course</a>
+<nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="fixes.html" aria-current="page">Fix-it guides</a><a href="picker.html">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a></nav></div></header>
+
+<section class="fh"><div class="wrap">
+<h1>Fix-it guides</h1>
+<p>Short, step-by-step fixes for the problems that come up on the range. Pick a guide, tick off each step as you go, and stop at the "Call for help" box if it's still not fixed.</p>
+<div class="sbar"><input id="fq" type="search" placeholder="What's wrong? Try &quot;flat tire&quot;, &quot;no water&quot;, &quot;token&quot;…" aria-label="Search fix-it guides"></div>
+<div class="chips" id="mchips" role="group" aria-label="Machine"></div>
+<div class="chips" id="lchips" role="group" aria-label="Who can do it"></div>
+</div></section>
+
+<section style="padding-top:28px"><div class="wrap">
+<div class="lib"><div class="list" id="list"></div><div class="det" id="det" aria-live="polite"></div></div>
+<p class="note" style="margin-top:20px"><b>Who can do it:</b> <span style="color:#1b8a3a;font-weight:700">Any staff</span> after reading the guide · <span style="color:#c98a00;font-weight:700">Trained staff</span> who've been shown once · <span style="color:var(--sc);font-weight:700">Manager</span> only. Times are rough guides. Steps come from Range Servant's manuals and service sheets where they exist; the rest are standard shop practice and are marked that way.</p>
+</div></section>
+
+<footer><div class="wrap"><span>Rutgers University Golf Course · Driving range equipment tutorials</span><span>Range Servant support: 800-878-8050</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MN={picker:"Range picker",washer:"Ball washer",elevator:"Elevator",dispenser:"Dispenser"};
+const LV=["Any staff","Trained staff","Manager"];
+const OFF_P="Unhitch the picker from the cart, set the cart's parking brake and turn the cart off.";
+const OFF_W="Turn the washer off and disconnect its power.";
+const OFF_E="Press the red stop button and unplug the elevator.";
+const OFF_D="Disconnect the dispenser's power. The mains switch is at the lower right of the control box.";
+/* id, machine, title, level, minutes, tools, keywords, safety, steps[[title,detail,img?]], parts, src, tut */
+const F=[
+/* ---------- Picker ---------- */
+{id:"picker-flat-tire",m:"picker",t:"Fix a flat tire",lv:1,min:30,tools:"Wrenches for the axle bolt, tire levers, tire gauge, pump, new tube (303250)",kw:"flat tire tube puncture soft wheel castor",safe:"Let all the air out before loosening the rim bolts. A split rim with air in it can fly apart. Wear safety glasses.",
+st:[["Make it safe",OFF_P+" Empty the baskets."],["Lift and block the gang","Raise the gang until the tire clears the ground. Put a solid block under the frame before reaching in."],["Remove the axle bolt","Support the wheel and undo the single hex bolt through the castor arm. Keep any washers in order.","castor-bolt.jpg"],["Check the axle hole","It should be round. An oval, worn hole means the castor (303210) needs replacing too.","castor-hole.jpg"],["Let all the air out","Take the valve core out. Then undo the rim bolts and separate the rim halves."],["Find what caused it","Take out the old tube and run a gloved hand around the inside of the tire for thorns, wire or tees."],["Fit the new tube","Put in a little air, fit the tube, bring the rim halves together without pinching it, and tighten the rim bolts evenly in a cross pattern."],["Inflate and refit","Inflate to 35 psi (not the sidewall's 50). Refit the wheel, tighten the axle bolt, lower the gang and test-drive with empty baskets."]],
+parts:"303250 inner tube · 303240 tire · 303220 wheel complete",src:"Standard shop practice, matched to our castors. Pressure from the Range Servant manual.",tut:"picker.html#wheels"},
+{id:"picker-tire-pressure",m:"picker",t:"Check and set tire pressure",lv:0,min:10,tools:"Tire gauge, air pump or compressor",kw:"tire pressure psi air inflate soft low",safe:"Never go over 35 psi, even though the tire sidewall says 50.",
+st:[["Park and unhitch",OFF_P],["Remove the valve cap","Find the valve on each castor wheel."],["Measure","Press the gauge on squarely and read it."],["Set to 35 psi","Add air in short bursts and re-check. Let some out if it's over 35."],["Refit caps and check all wheels","Do every castor on all three gangs. A tire that's low again next day needs a new tube."]],
+parts:"",src:"Range Servant Heavy Duty picker manual: front tire max 2.5 bar / 35 psi.",tut:"picker.html#wheels"},
+{id:"picker-axle-bolt",m:"picker",t:"Tighten a loose wheel (axle bolt)",lv:1,min:15,tools:"Wrench or socket for the axle bolt, block",kw:"wobble clunk loose wheel axle bolt castor",safe:"Block the frame before reaching under it.",
+st:[["Make it safe",OFF_P],["Rock the wheel","Grab the top of the tire and rock it. Note any clunk."],["Tighten the axle bolt","Hold the wheel and tighten the hex bolt through the arm.","castor-bolt.jpg"],["Rock it again","If it still clunks, take the bolt out and look at the bolt and the hole."],["Replace worn parts","A bolt worn thin: replace with the same size, grade 8.8 or better. An oval hole: replace the castor (303210)."]],
+parts:"303210 castor (no wheel) · grade 8.8 axle bolt",src:"Based on our castor photos.",tut:"picker.html#wheels"},
+{id:"picker-discs",m:"picker",t:"Clear debris from the discs",lv:0,min:10,tools:"Gloves, a blunt pick or screwdriver",kw:"discs debris stones pinecone not picking leaving balls clogged",safe:"Picker unhitched and the cart off before you put hands near the discs.",
+st:[["Make it safe",OFF_P],["Lift each gang slightly","Tip the gang so you can see between the discs."],["Pull out debris","Remove stones, broken balls, pinecones and anything else wedged between the discs."],["Check the discs","Look for cracked or torn discs and note which gang. Each roller has 14 (part 312052)."],["Test","Re-hitch and pick a short strip at 6–8 mph."]],
+parts:"312052 Multiflex disc",src:"Range Servant manual: after every pick-up run.",tut:"picker.html#fix"},
+{id:"picker-not-picking",m:"picker",t:"Picker leaving balls behind",lv:0,min:10,tools:"None",kw:"not picking leaving balls missing speed grass",safe:"",
+st:[["Check the speed","Drive at about 6–8 mph."],["Check grass height","If grass covers the balls, the discs can't reach them. Report it for mowing."],["Clear the discs","Do the \"Clear debris from the discs\" guide."],["Check each gang","All three gangs pinned on, baskets seated, connecting rods straight, tires up to pressure."]],
+parts:"",src:"Range Servant manual troubleshooting.",tut:"picker.html#fix"},
+{id:"picker-grease",m:"picker",t:"Grease the picker",lv:1,min:20,tools:"Grease gun, rag",kw:"grease lube lubricate squeak stiff A-frame swivel",safe:"Picker unhitched first.",
+st:[["Make it safe",OFF_P],["Wipe each fitting","Clean the fitting so you don't push grit in."],["A-frame ball fitting","Pump grease until fresh grease shows."],["Castor swivels and wheels","Grease any fitting on each castor. Our wheel hubs have sealed bearings that don't take grease."],["Main beam connection points","Grease where each gang frame connects to the main beam."],["Wipe off the excess","Excess grease collects grit."]],
+parts:"",src:"Range Servant manual lubrication points.",tut:"picker.html#care"},
+{id:"picker-gang-pins",m:"picker",t:"Re-pin a loose gang",lv:1,min:15,tools:"Pliers, spare cotter and split pins",kw:"gang loose pin cotter split pin fell off section",safe:"Never drive with a gang held by a missing pin.",
+st:[["Make it safe",OFF_P],["Find the empty pin hole","Each gang attaches to the main beam with cotter and split pins at marked points."],["Line up the holes","Lift the gang so the holes in the gang and the beam line up."],["Fit the cotter pin","Push it through, then fit the split pin and spread its legs with pliers."],["Check the chain link","The nut on the chain link between sections must not be so tight that the chain can't move."]],
+parts:"Cotter and split pins (ask Range Servant for the size)",src:"Range Servant manual assembly steps.",tut:"picker.html#fix"},
+{id:"picker-basket",m:"picker",t:"Reseat or replace a basket",lv:0,min:5,tools:"None",kw:"basket cracked balls spilling fall out",safe:"",
+st:[["Stop and unhitch",OFF_P],["Empty the basket",""],["Check it","Cracks, broken edges or a basket rubbing the roller."],["Reseat or swap","Push it fully into its place behind the roller, or swap in a spare."],["Order a replacement","Plastic basket OFM0012 or metal 300400."]],
+parts:"OFM0012 plastic basket · 300400 metal basket",src:"Range Servant manual parts list.",tut:"picker.html#parts"},
+{id:"picker-wash",m:"picker",t:"Wash down the picker",lv:0,min:20,tools:"Hose",kw:"wash clean dirt sand gravel fertilizer",safe:"",
+st:[["Park on the wash pad and unhitch",OFF_P],["Empty the baskets",""],["Hose the baskets and rollers","Wash out gravel and sand."],["Do it monthly","If fertilizer has been put down, clean the whole machine thoroughly at least monthly."]],
+parts:"",src:"Range Servant manual: monthly.",tut:"picker.html#care"},
+/* ---------- Washer ---------- */
+{id:"washer-breaker",m:"washer",t:"Washer stopped: reset the breaker",lv:0,min:5,tools:"None",kw:"stopped tripped breaker wont start dead",safe:"If it trips again straight away, stop. Don't keep resetting it.",
+st:[["Check the dispenser","If the washer is plugged into the elevator's outlet, it stops when the dispenser is full. That's normal."],["Turn the knob off, then on","The black knob on the switch box is the breaker."],["Run it empty first","Let it run a few seconds with no balls."],["If it trips again","Disconnect power and do the \"Clear a jam\" guide, then call a manager to check the yellow dial is on 8."]],
+parts:"",src:"Range Servant amperage sheet; manual troubleshooting.",tut:"washer.html#fix"},
+{id:"washer-jam",m:"washer",t:"Clear a jam inside the washer",lv:1,min:20,tools:"13 mm wrench or socket",kw:"jam stuck rock wont start stops grinding",safe:"Power disconnected before opening. Never put hands in a running washer.",
+st:[["Make it safe",OFF_W],["Remove the bin and the two 13 mm bolts","One at the top and one at the bottom of the housing."],["Open the washer","Swing the housing open.","washer-brush.jpg"],["Remove the object","Take out rocks, tees or anything caught between the plate and brush."],["Close up and test","Refit both bolts and the bin, reconnect and run it empty."]],
+parts:"",src:"Range Servant 90-day service sheet and manual.",tut:"washer.html#service"},
+{id:"washer-drawer",m:"washer",t:"Empty the catch drawer",lv:0,min:5,tools:"Bucket or trash can",kw:"drawer dirt box overflow grit",safe:"",
+st:[["Turn the washer off",""],["Pull out the drawer","It slides out from underneath."],["Dump it","Grit, grass and broken tees."],["Check the drain pipe","Push the waste pipe fully onto the dirt box drain."],["Slide it back","Do this weekly, or whenever it's full."]],
+parts:"",src:"Range Servant 90-day sheet: weekly.",tut:"washer.html#care"},
+{id:"washer-no-water",m:"washer",t:"No water spraying",lv:1,min:15,tools:"6 mm Allen key",kw:"no water dry dirty balls solenoid valve nozzle",safe:"Keep hands clear of the plate when testing with the washer open.",
+st:[["Check the supply","Tap fully open, hose not kinked, pressure 28–174 psi."],["Listen for the click","Start the washer. The solenoid valve should click. No click means a bad valve (S711YF02N9064).","washer-clean.jpg"],["Check for frost","Below about 35 °F the valve and hoses can freeze."],["Clean the nozzles","Disconnect power, unscrew each nozzle with the 6 mm Allen key, clear it and refit."],["Clean the filter","A blocked dirt filter starves the nozzles."]],
+parts:"S711YF02N9064 solenoid · 220170 nozzle",src:"Range Servant manual troubleshooting and 90-day sheet.",tut:"washer.html#fix"},
+{id:"washer-nozzle",m:"washer",t:"Clean a clogged nozzle",lv:1,min:15,tools:"6 mm Allen key, 13 mm wrench",kw:"nozzle clogged spray weak dirty balls",safe:"Power disconnected while the nozzle is out.",
+st:[["Make it safe",OFF_W],["Open the washer","Remove the bin and the two 13 mm bolts."],["Unscrew the nozzle","Use the 6 mm Allen key.","washer-clean.jpg"],["Clear it","Rinse out grit; don't enlarge the hole."],["Refit and test","Reconnect, run it open with hands clear: the main nozzle should spray clearly harder than the pre-spray."]],
+parts:"220170 water nozzle",src:"Range Servant 90-day sheet.",tut:"washer.html#service"},
+{id:"washer-leak",m:"washer",t:"Fix a water leak",lv:0,min:10,tools:"Adjustable wrench",kw:"leak dripping water puddle hose fitting drain",safe:"",
+st:[["Find where it's coming from","Inlet hose, blue line fittings, drain pipe, drawer or the housing seam."],["Tighten fittings","Inlet, T-fitting and end fittings on the blue line. Replace a split line."],["Reseat the drain pipe","Fully onto the 50 mm dirt box outlet."],["Empty the drawer","An overflowing drawer spills."],["Check the door bolts","Both 13 mm bolts fitted and snug."]],
+parts:"Blue water line, T-fitting, end fitting (order by name)",src:"Range Servant manual and spare parts catalog.",tut:"washer.html#fix"},
+{id:"washer-freeze",m:"washer",t:"Get ready for a freeze",lv:1,min:10,tools:"None",kw:"freeze cold winter frost",safe:"",
+st:[["Check the forecast","Below about 35 °F the water valve and hoses can freeze."],["Shut off the tap","Turn off the water supply."],["Disconnect the hose","At the washer's ½\" inlet."],["Empty the washer","Make sure no water is left inside."],["For long storage","Ask Range Servant; the manual gives no full winterizing steps."]],
+parts:"",src:"Range Servant manual safety section.",tut:"washer.html#care"},
+{id:"washer-brush-check",m:"washer",t:"Check if the brush is worn",lv:1,min:15,tools:"Ruler or tape measure, 13 mm wrench",kw:"brush worn gap dirty balls not coming out",safe:"Power disconnected.",
+st:[["Make it safe",OFF_W],["Open the washer","Remove the bin and the two 13 mm bolts."],["Measure the gap","Between the brush bristles and the rubber plate.","washer-brush.jpg"],["Compare","Under 35 mm: OK. Over 35–37 mm: replace the brush (221100)."],["Use the checker","The brush check on the washer page does the math in mm or inches."]],
+parts:"221100 brush",src:"Range Servant owner's manual.",tut:"washer.html#brush"},
+/* ---------- Elevator ---------- */
+{id:"elevator-auto-stop",m:"elevator",t:"Elevator and washer stopped by themselves",lv:0,min:5,tools:"None",kw:"stopped auto stop full",safe:"",
+st:[["Look at the dispenser","If it's full, the full sensor stopped them. That's normal."],["Restart later","Once balls have been dispensed, press the green start button."],["Not full?","Do the \"Clean the full sensor\" guide."],["Still stopped","Unplug and check for a stuck ball."]],
+parts:"",src:"Range Servant elevator product page.",tut:"elevator.html#system"},
+{id:"elevator-stuck-ball",m:"elevator",t:"Clear a stuck ball",lv:1,min:10,tools:"None",kw:"stuck jam belt wont move",safe:"Unplug before reaching in.",
+st:[["Make it safe",OFF_E],["Look at the bottom","Check behind the belt and around the bottom drum."],["Remove the ball",""],["Check for damage","Torn ledges, more damaged balls in the tray."],["Restart","Close the panels, plug in, press green."]],
+parts:"",src:"Range Servant elevator manual fault analysis.",tut:"elevator.html#service"},
+{id:"elevator-sensor",m:"elevator",t:"Clean the full sensor",lv:0,min:10,tools:"Soft clean cloth",kw:"sensor photo eye wont start overfill",safe:"",
+st:[["Make it safe",OFF_E],["Find the photo-eye","It watches the ball level near the top of the dispenser."],["Wipe the lens","Clear dust, grass or a ball sitting against it."],["Test","Plug in and start with the dispenser not full."]],
+parts:"420260 photo-eye",src:"Range Servant elevator manual.",tut:"elevator.html#service"},
+{id:"elevator-belt",m:"elevator",t:"Belt slipping or running to one side",lv:1,min:20,tools:"Wrenches for the bottom adjusting bolts",kw:"belt slipping tracking side tension",safe:"Unplug before adjusting.",
+st:[["Make it safe",OFF_E],["Look at the belt","Tight on the rollers and centered."],["Adjust the bottom bolts","Tighten evenly to take up slack; adjust the side it drifts toward, a little at a time."],["Test with balls","Close up, start, watch it carry balls."]],
+parts:"",src:"Range Servant elevator manual, monthly maintenance.",tut:"elevator.html#service"},
+/* ---------- Dispenser ---------- */
+{id:"dispenser-token-jam",m:"dispenser",t:"Token stuck or not registering",lv:1,min:10,tools:"Control box key",kw:"token stuck jam not working rejected no balls",safe:"Disconnect power before opening the control box.",
+st:[["Make it safe",OFF_D],["Open the control box","Use the control box key."],["Empty the token tray","A full tray backs tokens up into the acceptor."],["Clear the acceptor","Remove any stuck token, coin or debris."],["Test","Close up, reconnect and drop a token."],["Still not registering","The token switch must be wired normally open. That's an electrician or Range Servant job."]],
+parts:"108600 token chute · 109410 token box",src:"Range Servant Ultima manual. Clearing steps are standard practice; the manual has none.",tut:"dispenser.html#fix"},
+{id:"dispenser-token-tray",m:"dispenser",t:"Empty the token tray",lv:2,min:5,tools:"Control box key",kw:"token tray full collect cash",safe:"",
+st:[["Open the control box","Manager only: the tray holds the day's tokens."],["Lift out the collecting tray",""],["Count and record the tokens","Follow the course's cash-handling routine."],["Refit and lock",""]],
+parts:"",src:"Range Servant Ultima manual: tokens fall into the plastic collecting tray.",tut:"dispenser.html#parts-map"},
+{id:"dispenser-ball-jam",m:"dispenser",t:"Token taken, no balls coming out",lv:1,min:20,tools:"10 mm wrench and socket",kw:"no balls jam belt red light",safe:"Disconnect power before opening the front.",
+st:[["Check the red light","Red on the board means it took the token and is trying to dispense."],["Is that side empty?","An empty side can't dispense. Is the elevator filling it?"],["Make it safe",OFF_D],["Open the front","Unlock the service latch and remove the front panel."],["Clear the jam","Remove damaged balls or stones at the bottom of the belt."],["Check the belt","Loose or slipping: do the belt tension guide on the dispenser page."],["Close up and test","Drop a token and count."]],
+parts:"",src:"Range Servant Ultima manual and service sheets.",tut:"dispenser.html#service"},
+{id:"dispenser-short",m:"dispenser",t:"Golfer says the bucket was short",lv:0,min:10,tools:"Token, empty bucket",kw:"short bucket too few balls count wrong",safe:"",
+st:[["Do a test token","Count the balls into an empty bucket."],["Matches the setting?","If yes, the machine's fine; refund the golfer as per course policy."],["Short?","Report it. A trained staff member should wipe the photo-eye with alcohol and set it."],["Way off?","Check the count knobs (manager)."]],
+parts:"",src:"Range Servant Ultima manual troubleshooting.",tut:"dispenser.html#fix"},
+{id:"dispenser-photo-eye",m:"dispenser",t:"Clean and set the photo-eye",lv:1,min:15,tools:"Cloth, pure alcohol, small flat-head screwdriver",kw:"photo eye count wrong too many too few amber",safe:"Keep hands away from the belt while the machine has power.",
+st:[["Wipe the lens","With a cloth dampened with pure alcohol."],["Check the lights","Green: power. Amber: beam broken."],["Set the range","Turn the adjuster so the back wall alone leaves amber off."],["Hand test","Your hand flat against the back wall should turn amber on."],["Test with a token","Count the balls."]],
+parts:"930218 photocell",src:"Range Servant \"Setting the Ultima Photo-Eye\" sheet.",tut:"dispenser.html#service"},
+{id:"dispenser-fuse",m:"dispenser",t:"No lights: check the fuses",lv:2,min:15,tools:"Spare 2.5 A / 250 V fuses, control box key",kw:"dead no power lights fuse",safe:"Disconnect power before touching fuses. Never fit a bigger fuse.",
+st:[["Check the outlet","Plug something else in to prove the outlet works."],["Check the ON switch","Lower right of the control box."],["Make it safe",OFF_D],["Check the fuses","Replace a blown fuse with 2.5 A / 250 V only."],["Reconnect and test","If it blows again, stop and call Range Servant."]],
+parts:"2.5 A / 250 V fuses",src:"Range Servant Ultima manual.",tut:"dispenser.html#fix"},
+{id:"dispenser-count",m:"dispenser",t:"Change balls per token",lv:2,min:15,tools:"Control box key, small insulated screwdriver",kw:"count bucket size knobs balls per token",safe:"Disconnect power. Touch only the knobs on the board.",
+st:[["Decide the count","Use the knob helper on the dispenser page."],["Make it safe",OFF_D],["Find the token channel's knobs","Hundreds, tens and ones on the BA-99 board."],["Set each knob","Turn gently to the right digit."],["Close up and test","Drop a token and count. Do both sides if both are set."]],
+parts:"",src:"Range Servant Ultima manual.",tut:"dispenser.html#count"},
+{id:"dispenser-photocell-clean",m:"dispenser",t:"Monthly clean-out",lv:1,min:30,tools:"Cloth, pure alcohol, 10 mm wrench and socket",kw:"clean belt duct grit monthly",safe:"Don't spray water on the motors. Keep the control box closed.",
+st:[["Make it safe",OFF_D],["Open the front",""],["Wipe both photocells","Pure alcohol on a cloth."],["Clean and dry the belt and duct","Remove stones, grit and worn balls."],["Lubricate locks and hinges",""],["Close up and test both sides",""]],
+parts:"",src:"Range Servant Ultima manual maintenance.",tut:"dispenser.html#care"}
+];
+let m='all',lv='all',cur=null;
+const prog=st.get('fx-done',{});
+$('#mchips').innerHTML=[['all','All machines'],...Object.entries(MN)].map(([k,v])=>`<button data-m="${k}" aria-pressed="${k===m}">${v}</button>`).join('');
+$('#lchips').innerHTML=[['all','Anyone'],['0','Any staff'],['1','Trained staff'],['2','Manager']].map(([k,v])=>`<button data-l="${k}" aria-pressed="${k===lv}">${v}</button>`).join('');
+const shown=()=>{const q=$('#fq').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ return F.filter(f=>(m==='all'||f.m===m)&&(lv==='all'||f.lv==+lv)&&q.every(w=>(f.t+' '+f.kw+' '+MN[f.m]).toLowerCase().includes(w)))};
+const list=()=>{const s=shown();
+ $('#list').innerHTML=s.length?s.map(f=>`<button class="gi" data-id="${f.id}" aria-current="${f.id===cur}"><span class="tag lv${f.lv}">${LV[f.lv]}</span><span><b>${f.t}</b><small>${MN[f.m]} · about ${f.min} min</small></span></button>`).join(''):'<div class="empty">No guide matches. Try fewer words, or call Range Servant at 800-878-8050.</div>';
+ if(!cur||!s.find(f=>f.id===cur)){if(s[0])show(s[0].id,false);else $('#det').innerHTML=''}};
+const show=(id,scroll)=>{const f=F.find(x=>x.id===id);if(!f)return;cur=id;
+ document.querySelectorAll('.gi').forEach(b=>b.setAttribute('aria-current',b.dataset.id===id));
+ const d=prog[id]||[];const n=d.filter(Boolean).length;
+ $('#det').innerHTML=`<div class="note">${MN[f.m]}</div><h2>${f.t}</h2>
+ <div class="dm"><span class="tag lv${f.lv}" style="color:#fff;border:0">${LV[f.lv]}</span><span>About ${f.min} min</span><span><b>Tools:</b> ${f.tools}</span></div>
+ ${f.safe?`<div class="warn"><b>Safety:</b> ${f.safe}</div>`:''}
+ <div class="prog"><i style="width:${Math.round(n/f.st.length*100)}%"></i></div>
+ <ol class="sl">${f.st.map((s,i)=>`<li><input type="checkbox" data-i="${i}" ${d[i]?'checked':''} aria-label="Done: ${s[0]}"><div><b>${i+1}. ${s[0]}</b>${s[1]?`<div>${s[1]}</div>`:''}${s[2]?`<img src="${s[2]}" alt="${s[0]}" loading="lazy">`:''}</div></li>`).join('')}</ol>
+ ${n===f.st.length?`<div class="done">All steps done. Test the machine, then log what you did.</div>`:''}
+ <button class="reset" id="rs">Clear my ticks</button>
+ ${f.parts?`<p><b>Parts:</b> ${f.parts}</p>`:''}
+ <div class="esc"><b>Still not fixed?</b> Tag the machine out of service, tell a manager, and call Range Servant at <b>800-878-8050</b>. Say which steps you've done. <a href="${f.tut}">More on the ${MN[f.m].toLowerCase()} page →</a></div>
+ <p class="note">${f.src}</p>`;
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ if(scroll&&innerWidth<860)$('#det').scrollIntoView({behavior:'smooth'})};
+$('#det').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;(prog[cur]=prog[cur]||[])[+i]=e.target.checked;st.set('fx-done',prog);show(cur,false)});
+$('#det').addEventListener('click',e=>{if(e.target.id==='rs'){delete prog[cur];st.set('fx-done',prog);show(cur,false)}});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.gi');if(b)show(b.dataset.id,true)});
+$('#mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;m=b.dataset.m;document.querySelectorAll('#mchips button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+$('#lchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lv=b.dataset.l;document.querySelectorAll('#lchips button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+$('#fq').addEventListener('input',list);
+const route=()=>{const h=location.hash.slice(1);if(MN[h]){m=h;document.querySelectorAll('#mchips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===h));cur=null;list()}else if(F.find(f=>f.id===h)){cur=h;list();show(h,false)}else list()};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur)route()});
+route();
+}
+</script>
+</body>
+</html>
