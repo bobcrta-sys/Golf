@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ball dispenser: parts and support</title>
+<meta name="claude:search" content="Interactive staff training page for the Range Servant Ultima 20 dual golf ball dispenser run on tokens only. Staff tap parts on an illustrated dispenser, set balls per token with a knob helper, read the status lights, follow belt and photo-eye service steps, troubleshoot token and count problems, tick off a care checklist, build a parts order and take a quiz. Scarlet and black university golf course styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tutorial.css">
+<style>
+.kn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center;margin-top:16px}
+.kin{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 16px}
+.kin input{width:130px;font-size:24px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:52px}
+.pre{display:flex;gap:8px;flex-wrap:wrap}.pre button{background:var(--pan);border:1px solid var(--line);color:var(--ink);padding:6px 14px;font-weight:700}
+.knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:var(--blk);border-radius:14px;padding:18px}
+.knobs div{text-align:center;color:#fff}.knobs svg{width:100%;max-width:150px;height:auto}.knobs b{display:block;font-family:Oswald,sans-serif;font-size:18px;font-weight:500}.knobs span{font-size:13px;color:#bbb}
+.leds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.led{background:var(--bg);border-radius:12px;padding:16px;border:1px solid var(--line);display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.led i{width:40px;height:40px;border-radius:50%;display:block;box-shadow:0 0 14px var(--c),inset 0 -4px 8px rgba(0,0,0,.3);background:var(--c)}
+.led i.blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.25}}
+.led h3{margin:0 0 4px;font-size:19px}.led p{margin:0;font-size:15px}.led small{color:var(--mut)}
+@media(max-width:820px){.kn{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><b>R</b> Rutgers University Golf Course</a>
+<nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="picker.html">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html" aria-current="page">Dispenser</a></nav></div></header>
+<nav class="nav"><div class="wrap">
+<a href="#parts-map">Parts map</a><a href="#how">How it works</a><a href="#count">Balls per token</a><a href="#lights">Status lights</a><a href="#service">Service guides</a><a href="#fix">Troubleshooter</a><a href="#care">Care</a><a href="#parts">Parts &amp; order</a><a href="#support">Support</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<section class="hero" id="parts-map"><div class="wrap">
+<div>
+<h1>Ball dispenser: parts, service and support</h1>
+<p>Range Servant Ultima 20 dual dispenser, product code DMM0000, set up for tokens only: no card reader, no PINs. Tap any part to see what it does, what goes wrong and the part number.</p>
+<div class="specs">
+<div><b>20,000+</b><span>ball capacity</span></div><div><b>2 sides</b><span>two belts, two chutes</span></div>
+<div><b>1–999</b><span>balls per token, set by knobs</span></div><div><b>35 °F</b><span>lowest operating temperature</span></div>
+</div>
+<p class="note" style="color:#aaa;margin-top:14px">Range Servant's manual gives 20,000 balls; the product page says up to 23,000.</p>
+</div>
+<div>
+<div class="ill">
+<svg viewBox="0 0 800 500" role="img" aria-label="Illustrated front of the dual ball dispenser with clickable parts">
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 486 H780" stroke="#bbb" stroke-width="3"/>
+<g class="hs" data-k="lid" tabindex="0">
+<path class="o" d="M60 130 L170 50 H630 L740 130 Z" fill="#d6d9dc" stroke="#666" stroke-width="3"/>
+<circle cx="250" cy="52" r="6" fill="#7d8389"/><circle cx="550" cy="52" r="6" fill="#7d8389"/>
+<text x="300" y="40">Top lid &amp; hinges</text>
+</g>
+<g class="hs" data-k="body" tabindex="0">
+<rect class="o" x="60" y="130" width="680" height="330" rx="6" fill="#c9cdd1" stroke="#666" stroke-width="3"/>
+<path d="M60 460 v26 M740 460 v26 M400 460 v26" stroke="#888" stroke-width="10"/>
+</g>
+<g stroke="#9aa0a6" stroke-width="2" stroke-dasharray="6 5" fill="none"><path d="M90 170 L290 300 M510 300 L710 170"/></g>
+<g class="hs" data-k="grid" tabindex="0">
+<path class="o" d="M90 160 H300 V180 L290 300 L90 170 Z" fill="#b7bcc1" stroke="#555" stroke-width="2" opacity=".85"/>
+<path d="M110 170 l150 92 M130 170 l140 86 M150 170 l130 80" stroke="#8a9096" stroke-width="2"/>
+<text x="92" y="152">Grid &amp; inclined plates</text>
+</g>
+<g class="hs" data-k="belt" tabindex="0">
+<path class="o" d="M710 170 L520 300 L536 316 L726 186 Z" fill="#f2efe6" stroke="#777" stroke-width="2"/>
+<path d="M690 190 l8 12 M660 210 l8 12 M630 230 l8 12 M600 250 l8 12 M570 270 l8 12" stroke="#bbb" stroke-width="3"/>
+<g fill="#fff" stroke="#bbb"><circle cx="672" cy="190" r="8"/><circle cx="612" cy="232" r="8"/></g>
+<text x="560" y="160">Infinity belt</text>
+</g>
+<g class="hs" data-k="motor" tabindex="0">
+<circle class="o" cx="726" cy="186" r="16" fill="#6e747a" stroke="#444" stroke-width="2"/>
+<text x="664" y="230" style="font-size:13px">Motor</text>
+</g>
+<g class="hs" data-k="eye" tabindex="0">
+<rect class="o" x="530" y="270" width="34" height="20" rx="4" fill="#1f62b8" stroke="#123c73" stroke-width="2"/>
+<path d="M546 290 v26" stroke="#cc0033" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="470" y="262" style="font-size:13px">Photo-eye</text>
+</g>
+<g class="hs" data-k="control" tabindex="0">
+<rect class="o" x="330" y="160" width="140" height="190" rx="8" fill="#eceeef" stroke="#555" stroke-width="2"/>
+<rect x="348" y="178" width="104" height="44" rx="4" fill="#20262b"/><circle cx="370" cy="200" r="7" fill="#1b8a3a"/><circle cx="398" cy="200" r="7" fill="#cc0033"/>
+<circle cx="440" cy="330" r="6" fill="#7d8389"/>
+<text x="340" y="372" style="font-size:13px">Control box &amp; board</text>
+</g>
+<g class="hs" data-k="token" tabindex="0">
+<rect class="o" x="370" y="240" width="60" height="70" rx="5" fill="#f2c200" stroke="#8a6d00" stroke-width="2"/>
+<rect x="394" y="252" width="12" height="30" rx="3" fill="#333"/><circle cx="400" cy="296" r="6" fill="#333"/>
+<text x="248" y="330" style="font-size:13px">Token slot →</text>
+</g>
+<g class="hs" data-k="chute" tabindex="0">
+<path class="o" d="M110 380 H230 L220 420 H120 Z" fill="#9aa0a6" stroke="#555" stroke-width="2"/><path class="o" d="M570 380 H690 L680 420 H580 Z" fill="#9aa0a6" stroke="#555" stroke-width="2"/>
+<g fill="#fff" stroke="#bbb"><circle cx="160" cy="432" r="8"/><circle cx="632" cy="432" r="8"/></g>
+<text x="96" y="372" style="font-size:13px">Ball chute (×2)</text>
+</g>
+<g class="hs" data-k="hatch" tabindex="0">
+<rect class="o" x="250" y="380" width="300" height="60" rx="4" fill="#d6d9dc" stroke="#555" stroke-width="2"/><circle cx="400" cy="410" r="7" fill="#444"/>
+<text x="330" y="455" style="font-size:13px">Front hatch &amp; lock</text>
+</g>
+</g>
+</svg>
+</div>
+<div class="info" id="info" aria-live="polite"><h3>Pick a part</h3><p>Tap the lid, grid plates, belt, motor, photo-eye, control box, token slot, ball chutes, front hatch or the cabinet.</p></div>
+<p class="note" style="color:#aaa">Illustration, not to scale: one side is shown opened up to show the belt and photo-eye. Part numbers are from the Range Servant Ultima manual's Ultima-20 lists.</p>
+</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>What happens when a golfer drops a token</h2>
+<div class="flow">
+<div><b>1</b><h3>Token in</h3><p>The token falls through the token acceptor. Its switch sends a payment signal to the circuit board, and the token drops into the collecting tray inside the control box.</p></div>
+<div><b>2</b><h3>Count set</h3><p>The BA-99 board looks up the count set on its knobs for that payment channel: 1 to 999 balls.</p></div>
+<div><b>3</b><h3>Belt runs</h3><p>The belt starts slowly, speeds up, then slows for the last five balls. A token dropped during dispensing is added on.</p></div>
+<div><b>4</b><h3>Photo-eye counts</h3><p>Each ball passes the photo-eye above the belt. When the count is reached, the belt stops.</p></div>
+</div>
+</div></section>
+
+<section class="alt" id="count"><div class="wrap">
+<h2>Set balls per token</h2>
+<p class="mut">The BA-99 board has three knobs per payment channel: hundreds, tens and ones. Type the bucket size you want and this shows where each knob goes for the channel your token acceptor is wired to.</p>
+<div class="kn">
+<div>
+<label for="kv"><b>Balls per token</b></label>
+<div class="kin"><input id="kv" type="number" min="1" max="999" value="50" inputmode="numeric"></div>
+<div class="pre" id="pre"></div>
+<div class="warn" style="margin-top:16px"><b>Manager task.</b> Disconnect power before opening the control box, don't touch anything on the board but the knobs, and turn them gently with a small plastic or insulated screwdriver. The manual's mains switch is at the lower right of the control box.</div>
+<p class="note">Only one channel is used with tokens. If you're not sure which knob set belongs to the token acceptor, call Range Servant before changing anything.</p>
+</div>
+<div><div class="knobs" id="knobs"></div><p class="note" id="kmsg" aria-live="polite"></p><p class="note">The knobs are drawn to show the digit each one should point to; the real knobs may be marked differently. Match the number, not the angle.</p></div>
+</div>
+</div></section>
+
+<section id="lights"><div class="wrap">
+<h2>Read the status lights</h2>
+<p class="mut">What each light means, from the Range Servant manual and the photo-eye service sheet.</p>
+<div class="leds">
+<div class="led"><i style="--c:#2ecc71"></i><div><h3>Board: green</h3><p>Mains power is on. <small>No green light: check the outlet, the ON switch and the 2.5 A fuses.</small></p></div></div>
+<div class="led"><i style="--c:#ff3b3b" class="blink"></i><div><h3>Board: red</h3><p>A token was taken and the machine is dispensing. <small>Red with no balls coming: check the belt and the photo-eye.</small></p></div></div>
+<div class="led"><i style="--c:#2ecc71"></i><div><h3>Photo-eye: green</h3><p>The photo-eye has power and is connected. <small>No green: check the cable plug, then replace the eye.</small></p></div></div>
+<div class="led"><i style="--c:#ffb000"></i><div><h3>Photo-eye: amber</h3><p>Something is breaking the beam: a ball going past, or a hand during setup. <small>Amber with nothing there: the range is set too long, or the lens is dirty.</small></p></div></div>
+<div class="led"><i style="--c:#2ecc71"></i><div><h3>Photocell STB: steady</h3><p>On the counting circuit, STB should stay steady while running.</p></div></div>
+<div class="led"><i style="--c:#ffb000" class="blink"></i><div><h3>Photocell OP.L: blinks</h3><p>Blinks once for every ball it counts. <small>No blink as balls pass: the count is off; set the photo-eye.</small></p></div></div>
+</div>
+</div></section>
+
+<section class="alt" id="service"><div class="wrap">
+<h2>Service guides, one step at a time</h2>
+<p class="mut">From Range Servant's Ultima service sheets and manual. Pick a job, then step through it.</p>
+<div class="tabs" id="tabs"></div>
+<div class="meta" id="meta"></div>
+<div class="walk">
+<div><svg id="wsvg" viewBox="0 0 300 220" role="img" aria-label="Step illustration"></svg></div>
+<div><div class="wsn" id="wsn"></div><div class="wbar" id="wbar"></div>
+<h3 id="wst" style="font-size:24px"></h3><p id="wsd"></p><div id="wsw"></div>
+<div class="wnav"><button id="wprev">Back</button><button id="wnext" class="p">Next step</button></div></div>
+</div>
+<p class="note" id="wsrc"></p>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<h2>Troubleshooter: what is the dispenser doing?</h2>
+<p class="mut">Pick the symptom and work down the checks. If every check passes and the fault stays, call Range Servant.</p>
+<div class="fix"><div class="syms" id="syms"></div><div class="steps" id="steps"></div></div>
+<p class="note">Disconnect power before opening the control box or reaching toward the belt. Keep the control box closed when rinsing the machine.</p>
+</div></section>
+
+<section class="alt" id="care"><div class="wrap">
+<h2>Care schedule</h2>
+<p class="mut">Checklists save on this device. Reset each one when you start a new round.</p>
+<div class="cols" id="cols"></div>
+<p class="note" style="margin-top:12px">The manual spreads these tasks over checks every 300 operating hours, monthly and once a season. If chemical fertilizer is used on the range, clean the machine monthly to stop corrosion.</p>
+</div></section>
+
+<section id="parts"><div class="wrap">
+<h2>Parts list and order builder</h2>
+<p class="mut">From the Ultima-20 parts list in the Range Servant manual. Quantities are for one Ultima 20 (two sides).</p>
+<div class="ptools"><input id="q" type="search" placeholder="Search by name or part number (e.g. belt, photocell)" aria-label="Search parts"></div>
+<table class="stack"><thead><tr><th>Part no.</th><th>Part</th><th>Qty</th><th>Order</th></tr></thead><tbody id="pt"></tbody></table>
+<div class="order" style="background:var(--pan)"><h3>Your order list</h3><div id="ol" class="mut">Nothing added yet.</div>
+<pre id="otxt" hidden></pre>
+<div class="ptools"><button class="pri" id="copy" hidden>Copy order list</button><button class="reset" id="clr" hidden>Clear list</button><span id="cmsg" class="note" aria-live="polite"></span></div></div>
+</div></section>
+
+<section class="sup" id="support"><div class="wrap">
+<h2>Getting support from Range Servant</h2>
+<div class="sg">
+<div class="sc"><div class="mut">Call parts and tech support</div><div class="big">800-878-8050</div>
+<p>Email: sales@rangeservant.us<br>Range Servant America, 3000 Center Place, Suite 300, Norcross, GA 30093</p>
+<h3 style="margin-top:18px">Before you call, have ready</h3>
+<ol><li>Model: Ultima 20 dual dispenser, product code <b>DMM0000</b>, token only</li><li>Serial number from the identification plate</li><li>Which side is acting up (left or right), and what the lights are doing</li><li>Balls per token it's set to, and how many it actually gave</li><li>Which troubleshooter checks you've done</li></ol>
+<p class="mut">Warranty: Range Servant's product page lists 3 years on the frame and housing. The manual's warranty excludes payment systems (including the token acceptor) and wearing parts such as belts.</p></div>
+<div class="sc"><h3>Range Servant documents</h3>
+<div class="links">
+<a href="https://rangeservant.us/wp-content/uploads/2018/09/RS-Ultima-Ball-Dispenser-Instruction-Manual.pdf">Ultima dispenser manual (PDF) ↗</a>
+<a href="https://rangeservant.us/wp-content/uploads/2018/09/Ultima_TensionBelt.pdf">Tension the infinity belt (PDF) ↗</a>
+<a href="https://rangeservant.us/wp-content/uploads/2018/09/Ultima_ReplaceBelt.pdf">Replace the infinity belt (PDF) ↗</a>
+<a href="https://rangeservant.us/wp-content/uploads/2018/09/Set_Photo_Eye.pdf">Set the photo-eye (PDF) ↗</a>
+<a href="https://rangeservant.us/wp-content/uploads/2018/09/Replace_Photo_Eye.pdf">Replace the photo-eye (PDF) ↗</a>
+<a href="https://rangeservant.us/wp-content/uploads/2018/09/ultima-20d-us-cut-sheet.pdf">Ultima 20 cut sheet (PDF) ↗</a>
+<a href="https://rangeservant.us/product-category/spare-parts/golf-ball-dispenser-spare-parts/ultima-dispenser-spare-parts-golf-ball-dispenser-spare-parts/">Ultima spare parts catalog ↗</a>
+</div>
+<p class="mut" style="margin-top:14px">The manual says repairs under warranty must be done by an authorized representative.</p></div>
+</div>
+</div></section>
+
+<section id="quiz"><div class="wrap qz">
+<h2>Check yourself</h2>
+<p class="mut">Six questions every range attendant should be able to answer.</p>
+<div id="qz"></div><p class="score" id="score" aria-live="polite"></p>
+</div></section>
+
+<footer><div class="wrap"><span>Rutgers University Golf Course · Driving range equipment tutorials</span><span>Sources: Range Servant Ultima 20 product page, manual and service sheets</span></div></footer>
+
+<script>
+const pwr=`<rect x="110" y="40" width="80" height="130" rx="6" fill="#eceeef" stroke="#555" stroke-width="2"/><rect x="124" y="56" width="52" height="30" rx="3" fill="#20262b"/><path d="M200 105 h60" stroke="#333" stroke-width="8"/><path d="M226 90 l24 30 M250 90 l-24 30" stroke="#cc0033" stroke-width="6"/>`;
+const eye=(amber)=>`<rect x="90" y="80" width="120" height="60" rx="8" fill="#1f62b8"/><text x="110" y="118" font-size="20" font-weight="700" fill="#fff">SICK</text><circle cx="100" cy="92" r="6" fill="#2ecc71"/>${amber?'<circle cx="100" cy="108" r="6" fill="#ffb000"/>':''}<path d="M210 110 h60" stroke="#333" stroke-width="6"/>`;
+window.TUT={key:'rd',machine:'Range Servant Ultima 20 dual dispenser (DMM0000), token only',
+P:{
+lid:{n:"Top lid and hinges",pn:["106610","106550"],d:"Covers the ball store. The front of the top lid is 106610; it has two hinges (106550). The elevator feeds balls in at the top.",w:"Stiff or squeaky hinges, lid not closing, rain getting in.",f:"Lubricate locks and hinges as part of regular care."},
+body:{n:"Cabinet",pn:[],d:"Aluminum, stainless and galvanized steel housing holding up to about 20,000 balls. It must stand level on firm ground, under cover, with only the front open to the public.",w:"Cabinet rocking, corrosion at the base.",f:"Check it's level. If fertilizer is used on the range, clean monthly to prevent corrosion."},
+grid:{n:"Grid and inclined plates",pn:["182600","182700","DJM0033","DJM0034"],d:"Balls roll down the grid and inclined plates to the bottom of each belt. Upper inclined plate 182600 and lower 182700 (two of each), grid side plates DJM0033 and DJM0034.",w:"Loose grid bolts, grit and broken balls collecting, balls hanging up.",f:"Tighten the grid bolts. Empty the machine once a season and remove worn balls, stones and grit."},
+belt:{n:"Infinity belt (conveyor belt)",pn:["DJA0006","DJM0048","DJM0053"],d:"Carries balls up from the grid to the chute. One per side. It runs on an upper cog wheel (DJM0048) and a lower stretch pulley (lower bearing assembly DJM0053).",w:"Slipping, balls coming out slowly or unevenly, belt rubbing the lip of a pulley.",f:"Re-tension it (Service guides). The belt should sit centered on both pulleys. Replace if worn or torn."},
+motor:{n:"Belt motor (Yaskawa)",pn:["DJA0003"],d:"One per side drives each belt. The board runs it slow, then fast, then slow for the last five balls.",w:"Belt doesn't move although the red light is on, humming, a burning smell.",f:"Check for a jammed ball first. Don't spray water on the motor. Motor problems: call Range Servant."},
+eye:{n:"Photo-eye (photocell)",pn:["930218"],d:"Counts each ball as it leaves the belt. One per side. Green light means it has power; amber means the beam is broken.",w:"Too many or too few balls, amber light on with nothing there, no green light.",f:"Wipe it with a cloth dampened with pure alcohol. Set its range with the adjuster (Service guides). Replace if it has no green light with the plug connected."},
+control:{n:"Control box and BA-99 board",pn:["930125"],d:"Holds the BA-99 circuit board with the count knobs (hundreds, tens, ones) for each payment channel, the board's lights and the mains switch (lower right). Fuses are 2.5 A / 250 V.",w:"No lights, dispenses the wrong count, dead after a storm.",f:"Check the outlet and fuses. Don't touch the board except the count knobs. Board faults: call Range Servant."},
+token:{n:"Token acceptor and token chute",pn:["108600","109410"],d:"Takes the token and closes a switch to tell the board a payment was made. The token runs down the token chute (108600) into the plastic collecting tray or token box (109410) in the control box.",w:"Token goes in but no balls, tokens rejected or stuck, slot jammed.",f:"Empty the token tray, clear a stuck token. If the switch doesn't signal, that's an electrician or Range Servant job. Note: payment systems aren't covered by the manual's warranty."},
+chute:{n:"Ball chute",pn:["DJM0080"],d:"Where balls come out for the golfer's bucket. One on each side, fitted to the front hatch.",w:"Balls bouncing out, chute loose or bent.",f:"Re-tighten it. Make sure golfers have a bucket under it before dropping a token."},
+hatch:{n:"Front hatch, lock and latches",pn:["101900","101950","101960","101920"],d:"Locked front access for service. Lock 101900, latch 101950, control box latch 101960, spare keys 101920.",w:"Lock stiff, keys lost, latch not catching.",f:"Lubricate the lock and hinges. Keep the spare keys with the manager."}
+},
+G:{
+tension:{t:"Tension the belt",tools:"10 mm wrench, two 13 mm wrenches, 10 mm socket",src:"From Range Servant's \"Ultima, Tension Belt\" sheet. Replacing the belt uses the same steps.",st:[
+{t:"Disconnect power and open the front",d:"Disconnect the power. Unlock the front service latch and remove the front panel with the 10 mm wrench and socket.",w:"Power off before hands go near the belt.",s:pwr},
+{t:"Find the stretch pulley nuts",d:"At the bottom right of the belt (bottom of the incline) is the stretch pulley. It has four 13 mm nuts: two on the front and two on the back.",w:"",s:`<circle cx="150" cy="120" r="44" fill="#c9cdd1" stroke="#555" stroke-width="2"/><circle cx="150" cy="120" r="14" fill="#7d8389"/><rect x="60" y="40" width="40" height="18" fill="#7d8389"/><rect x="60" y="70" width="40" height="18" fill="#7d8389"/><path d="M100 50 L130 95 M100 80 L130 105" stroke="#555" stroke-width="6"/><text x="40" y="200" font-size="14" fill="#333">2 nuts front, 2 behind</text>`},
+{t:"Loosen the lower nuts, tighten the upper",d:"To tighten the belt, loosen the two lower nuts equally, front and back. Then tighten the two upper nuts so the stretch pulley is pushed down tight against the lower nuts.",w:"Do the front and back the same amount, or the belt will pull to one side.",s:`<circle cx="160" cy="140" r="40" fill="#c9cdd1" stroke="#555" stroke-width="2"/><rect x="70" y="50" width="40" height="18" fill="#cc0033"/><rect x="70" y="90" width="40" height="18" fill="#7d8389"/><path d="M110 60 L140 110 M110 100 L140 120" stroke="#555" stroke-width="6"/><path d="M200 70 v50" stroke="#cc0033" stroke-width="5"/><path d="M190 112 l10 16 10 -16z" fill="#cc0033"/><text x="60" y="44" font-size="13" fill="#333">upper: tighten</text>`},
+{t:"Check the tension: about 2 inches",d:"Pull the belt away from the large guard. There should be about 2 inches from the center screw on the guard to the inside of the belt.",w:"",s:`<rect x="40" y="40" width="220" height="16" fill="#9aa0a6"/><circle cx="150" cy="48" r="5" fill="#333"/><path d="M40 120 Q150 60 260 120" stroke="#e8e0cc" stroke-width="14" fill="none"/><path d="M150 54 v36" stroke="#cc0033" stroke-width="3"/><text x="160" y="80" font-size="18" font-weight="700" fill="#cc0033">≈ 2 in</text>`},
+{t:"Center the belt",d:"The belt must run in the center of both the bottom stretch pulley and the upper cog wheel, not rubbing either lip. If it pulls to the right, tighten the right side; if it pulls left, tighten the left.",w:"",s:`<rect x="90" y="60" width="120" height="100" rx="10" fill="#c9cdd1" stroke="#555" stroke-width="2"/><rect x="120" y="60" width="60" height="100" fill="#f2efe6" stroke="#999"/><path d="M60 110 h40 M240 110 h-40" stroke="#cc0033" stroke-width="4"/><path d="M95 104 l10 6 -10 6z M205 104 l-10 6 10 6z" fill="#cc0033"/>`},
+{t:"Close up and test",d:"Refit the front panel, lock the latch, restore power and test with a token. Count the balls.",w:"",s:`<rect x="70" y="40" width="160" height="140" rx="8" fill="#c9cdd1" stroke="#555" stroke-width="2"/><path d="M190 150 l14 14 26 -34" stroke="#1b8a3a" stroke-width="7" fill="none"/>`}
+]},
+seteye:{t:"Set the photo-eye",tools:"Small flat-head screwdriver",src:"From Range Servant's \"Setting the Ultima Photo-Eye\" sheet.",st:[
+{t:"Open the front bottom door",d:"Open the front bottom door to reach the photo-eye. The machine needs power for this job so you can see the lights; keep hands away from the belt.",w:"Don't reach toward the belt while it has power.",s:eye(false)},
+{t:"Read the lights",d:"Green means the photo-eye has power and is connected. Amber means its infrared beam is being interrupted.",w:"",s:eye(true)},
+{t:"Find the adjuster",d:"The small adjuster on the photo-eye lengthens or shortens the infrared beam. Turn it with the small flat-head screwdriver.",w:"",s:`${eye(false)}<circle cx="190" cy="92" r="10" fill="#bbb" stroke="#333" stroke-width="2"/><path d="M184 92 h12" stroke="#333" stroke-width="3"/><path d="M240 50 L198 86" stroke="#cc0033" stroke-width="4"/>`},
+{t:"Set the beam length",d:"Adjust until the amber light stays OFF with nothing in the ball path (the back wall must not trigger it), but turns ON when you hold your hand flat against the back wall of the ball path.",w:"Back wall alone: amber off. Hand at the back wall: amber on.",s:`<rect x="40" y="60" width="70" height="40" rx="6" fill="#1f62b8"/><circle cx="52" cy="72" r="5" fill="#ffb000"/><path d="M110 80 H230" stroke="#cc0033" stroke-width="3" stroke-dasharray="6 4"/><rect x="250" y="30" width="16" height="160" fill="#9aa0a6"/><path d="M234 60 q-10 20 0 40 q10 10 0 30" stroke="#d9a07a" stroke-width="14" fill="none"/>`},
+{t:"Test with a token",d:"Close the door and test with a token. The count should match the setting. If it's still off, clean the lens and repeat.",w:"",s:`<circle cx="150" cy="110" r="50" fill="#f2c200" stroke="#8a6d00" stroke-width="3"/><text x="122" y="120" font-size="26" font-weight="700" fill="#5a4700">RS</text>`}
+]},
+clean:{t:"Clean the photocell and belt",tools:"Clean cloth, pure alcohol",src:"From the Ultima manual's regular maintenance.",st:[
+{t:"Disconnect power",d:"Disconnect the power. The mains switch is at the lower right of the control box.",w:"",s:pwr},
+{t:"Wipe the photocell",d:"Wipe each photocell lens (one per side) with a cloth dampened with pure alcohol.",w:"Don't use water sprays near the electronics.",s:`${eye(false)}<path d="M50 60 q40 40 80 30" stroke="#cc0033" stroke-width="5" fill="none"/>`},
+{t:"Clean and dry the duct and belt",d:"Clean the ball duct and the conveyor belt, then dry them. Remove stones, grit and any worn or broken balls.",w:"Don't spray water on the motors. Keep the control box closed.",s:`<path d="M40 180 L260 60" stroke="#f2efe6" stroke-width="40"/><path d="M60 160 l10 14 M110 132 l10 14 M160 104 l10 14 M210 76 l10 14" stroke="#bbb" stroke-width="4"/><circle cx="90" cy="120" r="7" fill="#8a7d6a"/><circle cx="180" cy="80" r="5" fill="#8a7d6a"/>`},
+{t:"Restore power and test",d:"Close up, restore power and test a token on each side.",w:"",s:`<rect x="70" y="40" width="160" height="140" rx="8" fill="#c9cdd1" stroke="#555" stroke-width="2"/><path d="M190 150 l14 14 26 -34" stroke="#1b8a3a" stroke-width="7" fill="none"/>`}
+]}
+},
+T:[
+{s:"Took the token, no balls",c:[["Check the red light","Red on the board means it's trying to dispense. If red but no balls: look for a jammed ball or a stopped belt."],["Check the dispenser has balls","An empty side can't dispense. Is the elevator running and filling it?"],["Look for a jam","Disconnect power, open the front and clear damaged balls or stones at the bottom of the belt."],["Check the belt","A slipping or loose belt moves no balls. Re-tension it."],["Check the token registered","If the red light never came on, the token didn't register: see \"Token not registering\"."]]},
+{s:"Too few balls",c:[["Clean the photo-eye","A dirty lens can see balls that aren't there."],["Set the photo-eye","Amber on with nothing in the path means the beam is set too long. Set it (Service guides)."],["Check the count knobs","Confirm the token channel's knobs match the bucket size."],["Belt speed","The manual's other cause: belt speed. That adjustment is on the board: call Range Servant."]]},
+{s:"Too many balls",c:[["Set the photo-eye","If the beam is too short, balls pass without being counted. Hand at the back wall should turn amber on."],["Check OP.L blinks","OP.L should blink once per ball. Missed blinks mean missed counts."],["Check the knobs","Make sure no knob was knocked to a higher number."],["Stuck payment signal","The manual's cause: a payment channel reading 0 V when no token is in. That's an electrician or Range Servant job."]]},
+{s:"Token not registering",c:[["Empty the token tray","A full collecting tray or token box backs tokens up into the acceptor."],["Clear the acceptor","Open the control box with power disconnected and remove any stuck token, coin or debris."],["Check the token","Use only the course's own tokens. Bent or foreign tokens jam or get rejected."],["Switch and wiring","The token switch must be wired normally open. Testing it is an electrician or Range Servant job."]]},
+{s:"Won't start / no lights",c:[["Check the outlet","The dispenser needs its own wall socket. Check it has power."],["Check the ON switch","The mains switch is at the lower right of the control box."],["Check the fuses","Replace a blown fuse with 2.5 A / 250 V only."],["Check the temperature","Below 35 °F it's outside its operating range."]]},
+{s:"Belt slipping or noisy",c:[["Re-tension the belt","About 2 inches from the guard's center screw to the inside of the belt."],["Center the belt","It mustn't rub the lip of either pulley. Tighten the side it pulls toward."],["Look for grit","Clean and dry the belt and duct."],["Check grid bolts","Loose grid bolts rattle and let balls hang up. Tighten them."]]}
+],
+M:[
+{t:"Each day",k:"d",i:["Test a token on each side; count the balls","Check balls going in are clean and undamaged","Check the token tray isn't nearly full"]},
+{t:"Monthly",k:"m",i:["Wipe both photocells with pure alcohol","Clean and dry the ball duct and belts","Lubricate locks and hinges","Check belt tension and centering"]},
+{t:"Each season",k:"s",i:["Empty the machine","Remove worn balls, stones and grit","Tighten the grid bolts","Lubricate the linking arms"]}
+],
+LIST:[
+["DMM0000","Ultima 20 dual dispenser (product code)","1"],
+["DJA0006","Conveyor belt","2"],["DJM0048","Upper cog wheel","2"],["DJM0053","Lower bearing assembly","2"],["DJA0003","Motor, Yaskawa","2"],
+["930218","Photocell","2"],["930125","BA-99 circuit board","1"],["108600","Token chute","1"],["109410","Token box (optional)","1"],
+["182600","Upper inclined plate","2"],["182700","Lower inclined plate","2"],["DJM0033","Grid side plate","2"],["DJM0034","Grid side plate","2"],
+["DJA0004","Shock absorber","2"],["DJM0057","Linking arm","2"],["DJM0080","Ball chute","2"],
+["106610","Top lid, front","1"],["106550","Hinge","2"],["101900","Lock","1"],["101950","Latch","1"],["101960","Control box latch","1"],["101920","Spare keys","1"],
+["Ask","Fuse, 2.5 A / 250 V","—"]
+],
+Q:[
+["A golfer's token went in, the red light came on, but no balls came out. What do you check?",["The token tray","For a jam or a stopped belt","The count knobs"],1,"Red means it's trying to dispense, so the token registered. Look for a jam or belt problem."],
+["The token tray is overflowing. What happens?",["Nothing","Tokens back up into the acceptor and stop registering","The dispenser gives free balls"],1,"Tokens fall into the collecting tray. When it's full, they back up."],
+["How do you clean the photocell?",["Hose it down","Cloth dampened with pure alcohol","Leave it alone"],1,"The manual: a cloth with pure alcohol. Never spray water on the electronics or motors."],
+["Correct belt tension is about…",["2 inches from the guard's center screw to the belt","As tight as it will go","Loose enough to sag"],0,"Range Servant's sheet: about 2 inches when pulled away from the guard."],
+["Setting the photo-eye: what should turn the amber light on?",["The back wall of the ball path","Your hand held against the back wall","Nothing at all"],1,"The back wall alone must not trigger it; a hand against the wall should."],
+["What fuse does the dispenser take?",["10 A","2.5 A / 250 V","Any fuse that fits"],1,"Replace only with 2.5 A / 250 V."]
+],
+extra:($,st)=>{
+ const knob=(d,lab,sub)=>{const a=-135+d*30;return `<div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#2a2a2a" stroke="#555" stroke-width="2"/>${[...Array(10)].map((_,i)=>{const r=(-135+i*30)*Math.PI/180;return `<text x="${60+44*Math.sin(r)}" y="${64-44*Math.cos(r)}" text-anchor="middle" font-size="11" font-weight="700" fill="${i===d?'#ff5c7f':'#999'}">${i}</text>`}).join('')}<circle cx="60" cy="60" r="28" fill="#d6d9dc" stroke="#888" stroke-width="2"/><g transform="rotate(${a} 60 60)"><path d="M60 60 V36" stroke="#cc0033" stroke-width="6" stroke-linecap="round"/><path d="M50 60 h20" stroke="#555" stroke-width="3"/></g></svg><b>${lab}: ${d}</b><span>${sub}</span></div>`};
+ const draw=()=>{let v=Math.round(+$('#kv').value);const ok=v>=1&&v<=999;if(!ok){$('#kmsg').textContent='Enter a number from 1 to 999.';v=Math.min(999,Math.max(0,v||0))}else $('#kmsg').textContent=`Set the token channel to ${String(v).padStart(3,'0')}: one token = ${v} balls.`;
+  const h=Math.floor(v/100),t=Math.floor(v/10)%10,o=v%10;$('#knobs').innerHTML=knob(h,'Hundreds','×100')+knob(t,'Tens','×10')+knob(o,'Ones','×1');st.set('rd-count',v)};
+ $('#kv').value=st.get('rd-count',50);
+ $('#pre').innerHTML=[25,40,50,75,100].map(n=>`<button data-n="${n}">${n}</button>`).join('');
+ $('#pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#kv').value=b.dataset.n;draw()});
+ $('#kv').addEventListener('input',draw);draw();
+}};
+</script>
+<script src="tutorial.js"></script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range picker: parts and support</title>
+<meta name="claude:search" content="Interactive staff training page for the Range Servant Heavy Duty 3-Gang golf ball picker used on a driving range. Staff click parts on a product photo to see part numbers, run a symptom troubleshooter, tick off a maintenance checklist, build a parts order list and take a short quiz. Scarlet and black university golf course styling, like an equipment service manual turned into a web tutorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#161616,#f2f2f2);--mut:light-dark(#5b5b5b,#b4b4b4);--sc:#cc0033;--scd:light-dark(#a3002a,#ff5c7f);--pan:light-dark(#f4f4f4,#1d1d1d);--line:light-dark(#dcdcdc,#333);--blk:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px;font-weight:500}
+a{color:var(--scd)}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:56px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sc);outline-offset:2px}
+.mut{color:var(--mut)}.note{font-size:14px;color:var(--mut)}pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blk);color:#fff}.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:Oswald,sans-serif;font-size:18px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.brand b{background:var(--sc);color:#fff;padding:3px 9px;border-radius:4px;font-weight:600}
+.brand{color:#fff;text-decoration:none}.eq{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}.eq a{color:#ddd;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600;font-size:15px}.eq a:hover{background:#2a2a2a}.eq a[aria-current]{background:#fff;color:#111}
+.nav{position:sticky;top:0;z-index:5;background:var(--sc)}.nav .wrap{display:flex;gap:4px;overflow-x:auto}
+.nav a{color:#fff;text-decoration:none;padding:12px 14px;white-space:nowrap;font-weight:600;font-size:15px;flex:none}.nav a:hover{background:rgba(0,0,0,.18)}
+</style>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><b>R</b> Rutgers University Golf Course</a>
+<nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="picker.html" aria-current="page">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a></nav></div></header>
+<nav class="nav"><div class="wrap">
+<a href="#diagram">Parts photo</a><a href="#wheels">Wheels</a><a href="#fix">Troubleshooter</a><a href="#care">Maintenance</a><a href="#parts">Parts list &amp; order</a><a href="#support">Support</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<style>
+.hero{background:var(--blk);color:#fff;padding:40px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}.hero p{color:#d6d6d6;max-width:60ch}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:20px;background:#333;border-radius:10px;overflow:hidden}
+.specs div{background:#1c1c1c;padding:12px 14px}.specs b{display:block;font-family:Oswald,sans-serif;font-size:28px;color:#fff;font-weight:500}.specs span{font-size:14px;color:#b5b5b5}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="diagram"><div class="wrap">
+<div>
+<h1>Range picker: parts, fixes and support</h1>
+<p>Range Servant Heavy Duty 3-Gang picker, product code 310005. Tap any red dot on the photo to see what it does, what wear looks like and the part number to order.</p>
+<div class="specs">
+<div><b>2,400</b><span>ball capacity</span></div><div><b>6</b><span>baskets (2 per gang)</span></div>
+<div><b>8.5 ft</b><span>pick-up width</span></div><div><b>6–8 mph</b><span>pick-up speed</span></div>
+</div>
+</div>
+<div>
+<style>
+.dg{background:#fff;border-radius:14px;padding:6px;position:relative}
+.dg img{width:100%;height:auto;display:block;border-radius:10px}
+.hot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;min-height:0;color:#161616}
+.hot i{width:24px;height:24px;border-radius:50%;background:var(--sc);border:3px solid #fff;box-shadow:0 0 0 2px var(--sc),0 2px 6px rgba(0,0,0,.35);flex:none;transition:transform .15s}
+.hot span{position:absolute;left:28px;background:#161616;color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.hot.l span{left:auto;right:28px}
+.hot:hover i,.hot.on i{transform:scale(1.25);background:#161616;box-shadow:0 0 0 2px #161616}
+.hot.on span{background:var(--sc)}
+@media(max-width:560px){.hot span{display:none}}
+.extra{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:14px;color:#c9c9c9}
+.extra button{background:#2a2a2a;color:#fff;border:1px solid #444;padding:6px 12px;min-height:40px;font-size:14px}
+.info{background:#fff;color:#161616;border-radius:12px;padding:16px 18px;margin-top:12px;border-left:6px solid var(--sc);min-height:150px}
+.info h3{margin:0 0 4px}.pn{display:inline-block;background:#161616;color:#fff;font-weight:700;padding:2px 10px;border-radius:5px;margin:2px 6px 6px 0;font-size:15px}
+.info .w{font-size:15px;color:#444}.info button{background:var(--sc);color:#fff;border:0;padding:8px 14px;margin-top:6px;font-weight:600}
+</style>
+<div class="dg" id="dg">
+<img src="picker.jpg" width="800" height="533" alt="Range Servant Heavy Duty 3-Gang picker: three green disc rollers, six green baskets full of range balls, galvanized frame and A-frame">
+</div>
+<div class="extra">Not visible in the photo: <button class="hot2" data-k="defl">Ball guide / deflector</button></div>
+<div class="info" id="info" aria-live="polite"><h3>Pick a part</h3><p class="w">Tap any red dot on the photo: the hitch, A-frame, main beam, castor wheel, a basket, the gang frame, the disc roller or the roller end bearing.</p></div>
+</div>
+</div></section>
+
+<style>
+.wh{background:var(--pan)}
+.wg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;margin-top:18px}
+.ex{background:var(--bg);border-radius:14px;padding:12px;border:1px solid var(--line)}
+.ex svg{width:100%;height:auto;display:block}
+.wp{cursor:pointer}.wp:focus{outline:none}.wp:hover .o,.wp.on .o,.wp:focus-visible .o{stroke:var(--sc);stroke-width:4}
+.wp text{font:700 14px "Source Sans 3",sans-serif;fill:var(--ink)}
+.winfo{background:var(--bg);border-radius:12px;padding:18px;border-left:6px solid var(--sc);min-height:200px}
+.winfo .pn{background:var(--blk)}
+.loc{background:var(--bg);border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:16px}
+.loc img{width:100%;display:block;height:auto}.loc p{margin:0;padding:10px 14px;font-size:15px}
+.sy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.sy .c{background:var(--bg);border-radius:12px;padding:14px;border:1px solid var(--line)}
+.sy svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto 6px}
+.sy h3{font-size:19px;margin:4px 0}.sy p{margin:4px 0;font-size:15px}.sy .fx{border-top:1px solid var(--line);padding-top:6px}
+.walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;background:var(--bg);border-radius:14px;padding:20px;border:1px solid var(--line);margin-top:16px}
+.walk svg{width:100%;height:auto;display:block;background:var(--pan);border-radius:10px}
+.wsn{font-family:Oswald,sans-serif;color:var(--scd);font-size:16px}.wbar{display:flex;gap:4px;margin:10px 0}.wbar i{flex:1;height:6px;border-radius:3px;background:var(--line)}.wbar i.on{background:var(--sc)}
+.wnav{display:flex;gap:10px;margin-top:14px}.wnav button{padding:8px 18px;border:2px solid var(--sc);background:var(--bg);color:var(--ink);font-weight:700}.wnav button.p{background:var(--sc);color:#fff}
+.warn{background:light-dark(#fff1f4,#2a1218);border:1px solid var(--sc);border-radius:10px;padding:10px 14px;font-size:15px;margin-top:10px}
+.ptab{display:flex;gap:6px;margin-bottom:10px}.ptab button{background:var(--bg);border:2px solid var(--line);color:var(--ink);padding:6px 14px;font-weight:700}.ptab button[aria-pressed=true]{background:var(--blk);border-color:var(--blk);color:#fff}
+.cph{position:relative;border-radius:14px;overflow:hidden;max-width:560px;margin:0 auto;background:#000}.cph img{width:100%;height:auto;display:block}
+.dot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;background:none;border:0;padding:0;min-height:0}
+.dot i{width:26px;height:26px;border-radius:50%;background:var(--sc);border:3px solid #fff;box-shadow:0 0 0 2px var(--sc),0 2px 8px rgba(0,0,0,.5);transition:transform .15s}
+.dot span{position:absolute;left:30px;background:#111;color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap}.dot.l span{left:auto;right:30px}
+.dot:hover i,.dot.on i{transform:scale(1.25);background:#111;box-shadow:0 0 0 2px #fff}.dot.on span{background:var(--sc)}
+.xtra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px;color:var(--mut)}.xtra button{background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:6px 12px;min-height:40px;font-size:14px}.xtra button.on{background:var(--sc);color:#fff;border-color:var(--sc)}
+.tcard{background:var(--bg);border-radius:12px;padding:16px 18px;margin-top:16px;border:1px solid var(--line)}.tcard p{margin:6px 0;font-size:16px}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0}.tg div{background:var(--pan);padding:8px 10px}.tg b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:20px}.tg span{font-size:13px;color:var(--mut)}
+.sy img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin:0 0 8px}
+#wpic img{width:100%;height:auto;display:block;border-radius:10px}#wpic svg{width:100%;height:auto;display:block;background:var(--pan);border-radius:10px}
+@media(max-width:560px){.dot span{display:none}.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.wg,.walk{grid-template-columns:minmax(0,1fr)}.sy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sy{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wh" id="wheels"><div class="wrap">
+<h2>Wheels and castors: the picker's most common failure</h2>
+<p class="mut">Each gang rides on a single-arm swivel castor with an air-filled, tube-type tire. Flats, a worn axle bolt or axle hole, and stiff swivels are what usually take the picker out of service. These are photos of one of our own castors: tap a red dot to learn that part.</p>
+<div class="wg">
+<div>
+<div class="ptab" role="group" aria-label="Photo"><button data-ph="on" aria-pressed="true">On the bench</button><button data-ph="off" aria-pressed="false">Axle bolt out</button></div>
+<div class="cph" id="cph"></div>
+<div class="xtra">Not visible in the photos: <button data-w="tube">Inner tube</button><button data-w="grease">Grease fittings</button><button data-w="wheel">Wheel complete</button></div>
+</div>
+<div>
+<div class="winfo" id="winfo" aria-live="polite"><h3>Pick a castor part</h3><p>Tap a red dot on the photo. Switch to "Axle bolt out" to see the hub bearing and the axle hole.</p></div>
+<div class="tcard"><h3>Our tire, read off the sidewall</h3>
+<div class="tg"><div><b>260 × 85</b><span>size</span></div><div><b>4-ply</b><span>tube type</span></div><div><b>2.15</b><span>standard rim</span></div><div><b>Cheng Shin</b><span>brand</span></div></div>
+<p><b>Pressure:</b> the sidewall allows up to 50 psi, but Range Servant's limit for the picker is <b>35 psi</b>. Use 35.</p>
+<p class="note">Read from our photos; check the sidewall of a replacement before fitting it.</p></div>
+<div class="loc"><img src="castor.jpg" width="660" height="420" alt="Close-up of the picker showing a swivel castor wheel under the main beam"><p><b>Where they sit:</b> under the main beam and gang frames, behind the baskets.</p></div>
+</div>
+</div>
+
+<h3 style="margin-top:34px;font-size:26px">Spot the problem by looking</h3>
+<div class="sy" id="sy"></div>
+
+<h3 style="margin-top:34px;font-size:26px">Walkthrough: fix a flat or swap a wheel</h3>
+<div class="walk">
+<div id="wpic"></div>
+<div>
+<div class="wsn" id="wsn"></div><div class="wbar" id="wbar"></div>
+<h3 id="wst" style="font-size:24px"></h3><p id="wsd"></p><div id="wsw"></div>
+<div class="wnav"><button id="wprev">Back</button><button id="wnext" class="p">Next step</button></div>
+</div>
+</div>
+<p class="note">These steps are standard shop practice for a tube-type castor wheel, matched to our single-arm castor. The Range Servant manual lists the parts but not a removal procedure; if anything doesn't match, call Range Servant at 800-878-8050.</p>
+
+<div class="cols" style="margin-top:28px">
+<div class="card"><h3>Every week in season</h3><ul><li>Squeeze each tire; check any that feel soft with a gauge</li><li>Spin each wheel by hand for grinding or wobble</li><li>Grab the top of each tire and rock it: any clunk means check the axle bolt and hole</li><li>Pull grass, string and range netting off the axles</li></ul></div>
+<div class="card"><h3>Every month</h3><ul><li>Grease any fitting on the swivel housing until fresh grease shows</li><li>Check the axle bolts and the four mount-plate nuts are tight</li><li>Look for cracked sidewalls and worn tread</li></ul></div>
+<div class="card"><h3>Keep on the shelf</h3><ul><li>One wheel complete (303220) for a fast swap</li><li>Two inner tubes (303250)</li><li>Spare axle bolts, same size and grade 8.8</li><li>A tire gauge, grease gun and tire levers</li></ul><p class="note">Suggested stock, not a Range Servant requirement.</p></div>
+</div>
+</div></section>
+
+<style>
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px}
+.syms{display:grid;gap:8px;align-content:start}
+.syms button{text-align:left;background:var(--pan);border:2px solid var(--line);color:var(--ink);padding:12px 14px;font-weight:600}
+.syms button[aria-pressed=true]{border-color:var(--sc);background:var(--sc);color:#fff}
+.steps{background:var(--pan);border-radius:12px;padding:20px}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-of-type{border:0}.step .n{width:36px;height:36px;border-radius:50%;background:var(--blk);color:#fff;display:grid;place-items:center;font-weight:700}
+.step.ok .n{background:var(--sc)}.step .a{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.step .a button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;font-size:15px}
+.res{margin-top:14px;padding:14px;border-radius:10px;background:var(--bg);border:2px solid var(--sc);display:none}
+@media(max-width:820px){.fix{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="fix"><div class="wrap">
+<h2>Troubleshooter: what is the picker doing?</h2>
+<p class="mut">Pick the symptom, then work down the checks in order. Mark each one fixed or not; if every check passes and the problem stays, call Range Servant support.</p>
+<div class="fix"><div class="syms" id="syms"></div><div class="steps" id="steps"></div></div>
+<p class="note">Always unhitch the picker from the cart and set the cart's parking brake before putting hands near the roller or wheels. After any repair, test-drive with empty baskets.</p>
+</div></section>
+
+<style>
+.care{background:var(--pan)}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border-radius:12px;padding:18px;border-top:6px solid var(--sc)}
+.card h3{display:flex;justify-content:space-between;gap:8px}.card h3 small{font-family:"Source Sans 3";font-size:14px;color:var(--mut);font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--sc);flex:none;margin-top:2px}
+.chk:has(input:checked) span{color:var(--mut);text-decoration:line-through}
+.reset{background:transparent;border:1px solid var(--line);color:var(--ink);padding:6px 12px;margin-top:10px;font-size:15px}
+.grease{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.cols,.grease{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="care" id="care"><div class="wrap">
+<h2>Maintenance: clean after every run, inspect every season</h2>
+<p class="mut">Checklists save on this device so you can track today's work. Reset to start a new round.</p>
+<div class="cols" id="cols"></div>
+<div class="grease">
+<div class="card"><h3>Grease points</h3><ul id="grease"></ul></div>
+<div class="card"><h3>Tires and storage</h3><ul>
+<li>Inflate the front tire to <b>no more than 35 psi</b> (2.5 bar).</li>
+<li>Wash the picker thoroughly before winter storage.</li>
+<li>Store it in a frost-free building.</li>
+<li>Operating range is 14–122 °F.</li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+.ptools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.ptools input{font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 240px;min-height:44px}
+table{width:100%;border-collapse:collapse;font-size:16px}th{text-align:left;font-family:Oswald,sans-serif;font-weight:500;background:var(--blk);color:#fff;padding:10px}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}td b{white-space:nowrap}
+.add{background:var(--pan);border:1px solid var(--line);color:var(--ink);padding:4px 12px;min-height:38px;font-size:15px}.add.in{background:var(--sc);color:#fff;border-color:var(--sc)}
+.order{margin-top:22px;background:var(--pan);border-radius:12px;padding:18px;border-left:6px solid var(--sc)}
+.order pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;font:15px/1.5 ui-monospace,Consolas,monospace;margin:10px 0}
+.qty{width:64px;font-size:16px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:38px}
+.pri{background:var(--sc);color:#fff;border:0;padding:10px 16px;font-weight:700}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section id="parts"><div class="wrap">
+<h2>Parts list and order builder</h2>
+<p class="mut">Part numbers from the Range Servant Heavy Duty picker manual. Add what you need, set quantities, then copy the list into an email or have it in front of you when you call.</p>
+<div class="ptools"><input id="q" type="search" placeholder="Search by name or part number (e.g. disc, 312052)" aria-label="Search parts"></div>
+<table class="stack"><thead><tr><th>Part no.</th><th>Part</th><th>On a 3-gang</th><th>Order</th></tr></thead><tbody id="pt"></tbody></table>
+<div class="order"><h3>Your order list</h3><div id="ol" class="mut">Nothing added yet.</div>
+<pre id="otxt" hidden></pre>
+<div class="ptools"><button class="pri" id="copy" hidden>Copy order list</button><button class="reset" id="clr" hidden>Clear list</button><span id="cmsg" class="note" aria-live="polite"></span></div>
+</div>
+</div></section>
+
+<style>
+.sup{background:var(--blk);color:#fff}.sup .mut{color:#c4c4c4}
+.sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:18px}
+.big{font-family:Oswald,sans-serif;font-size:clamp(34px,5vw,48px);color:#fff;line-height:1}.sup a{color:#ff7a99}
+.sc{background:#1d1d1d;border-radius:12px;padding:20px;border-top:6px solid var(--sc)}
+.sc ol{padding-left:22px;margin:8px 0}.sc li{margin:6px 0}
+.links{display:grid;gap:8px;margin-top:10px}.links a{display:block;background:#2a2a2a;color:#fff;text-decoration:none;padding:12px 14px;border-radius:8px;font-weight:600}.links a:hover{background:var(--sc)}
+@media(max-width:820px){.sg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sup" id="support"><div class="wrap">
+<h2>Getting support from Range Servant</h2>
+<p class="mut">Range Servant America handles parts and technical support for this picker.</p>
+<div class="sg">
+<div class="sc">
+<div class="mut">Call parts and tech support</div>
+<div class="big">800-878-8050</div>
+<p>Range Servant America<br>3000 Center Place, Suite 300<br>Norcross, GA 30093</p>
+<p>Online contact form: <a href="https://rangeservant.us/contact/">rangeservant.us/contact</a></p>
+<h3 style="margin-top:18px">Before you call, have ready</h3>
+<ol>
+<li>Model: Heavy Duty 3-Gang picker, product code <b>310005</b></li>
+<li>The serial number plate details from the frame</li>
+<li>Part numbers and quantities from the order builder above</li>
+<li>Photos of the damaged part and where it sits on the picker</li>
+<li>Rough purchase date, if you are asking about the 2-year Multiflex disc warranty</li>
+<li>Course shipping address: 777 Hoes Lane, Piscataway, NJ</li>
+</ol>
+</div>
+<div class="sc">
+<h3>Manuals and video</h3>
+<div class="links">
+<a href="https://rangeservant.us/wp-content/uploads/2018/09/RS-Heavy-Duty-Ball-Picker-Instruction-Manual.pdf">Owner's manual (PDF) ↗</a>
+<a href="https://rangeservant.us/wp-content/uploads/2018/09/HDpicker_information.pdf">Heavy Duty care and information sheet (PDF) ↗</a>
+<a href="https://www.youtube.com/watch?v=ynm4Elc1f_k">Range Servant product video ↗</a>
+<a href="https://rangeservant.us/product/heavy-duty-3-gang/">Product page and cart adapters ↗</a>
+</div>
+<h3 style="margin-top:18px">Warranty and rules</h3>
+<p class="mut">Multiflex discs carry a 2-year warranty. Use only Range Servant–approved parts, and don't modify the picker's mechanics without checking with Range Servant first.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.qz{max-width:760px}.qq{background:var(--pan);border-radius:12px;padding:18px;margin:14px 0}
+.qq .opts{display:grid;gap:8px;margin-top:10px}
+.qq .opts button{text-align:left;background:var(--bg);border:2px solid var(--line);color:var(--ink);padding:10px 14px}
+.qq .opts button.y{border-color:#1b8a3a;background:#1b8a3a;color:#fff}.qq .opts button.x{border-color:var(--sc);background:var(--sc);color:#fff}
+.qq .why{margin-top:8px;font-size:15px}.score{font-family:Oswald,sans-serif;font-size:26px}
+</style>
+<section id="quiz"><div class="wrap qz">
+<h2>Check yourself</h2>
+<p class="mut">Five questions every range attendant should be able to answer before running the picker.</p>
+<div id="qz"></div>
+<p class="score" id="score" aria-live="polite"></p>
+</div></section>
+
+<footer style="background:var(--sc);color:#fff;padding:22px 0"><div class="wrap" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;font-size:15px">
+<span>Rutgers University Golf Course · Driving range equipment tutorials</span><span>Source: Range Servant product page and Heavy Duty picker manual</span>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Parts data ---------- */
+const P={
+hitch:{n:"Female ball hitch",pn:["305300"],q:"Pair on the A-frame",d:"Connects the A-frame to the cart's ball. The A-frame ball fitting needs grease.",w:"Sloppy fit on the cart ball, cracks, or the picker clunking when you start and stop."},
+aframe:{n:"A-frame, complete",pn:["305001"],q:"1",d:"Single-pivot tow frame that lets each gang follow the cart and back up without jack-knifing.",w:"Bent tubes, a stiff or dry pivot, cracked welds."},
+beam:{n:"HD main beam",pn:["313100"],q:"1",d:"Cross beam that the three gangs pin to with cotter and split pins.",w:"Missing cotter or split pins, worn pin holes, rust at the frame connection points."},
+frame:{n:"Welded gang frame",pn:["310201"],q:"3",d:"The galvanized frame of each gang. A complete Multiflex picker section (frame, roller and baskets) is part 310060.",w:"Bent frame, cracked welds, chain link between sections too tight or broken.",x:["310060"]},
+roller:{n:"Complete Multiflex pick-up roller",pn:["PDM0094"],q:"3 (one per gang)",d:"The rotating roller of polyurethane discs that squeezes balls up and off the turf. Rides on a short axle (PDM0057) with sealed-bearing end flanges (PDM0095).",w:"Roller won't spin freely, grinding or wobble at the ends (bearing), debris jammed between discs.",x:["PDM0057","PDM0095"]},
+disc:{n:"Multiflex disc",pn:["312052"],q:"14 per roller, 42 total",d:"Flexible polyurethane disc. Balls are trapped between neighbouring discs and lifted. Each roller ends in a rubber end disc (302040).",w:"Cracks, torn edges, discs that no longer grip a ball. Covered by a 2-year warranty.",x:["302040"]},
+basket:{n:"Picker basket",pn:["OFM0012","300400"],q:"6 (2 per gang)",d:"Collects the balls stripped off the roller. OFM0012 is the plastic basket; 300400 is the metal version.",w:"Cracked basket, a basket rubbing the roller, or balls spilling over the back."},
+defl:{n:"Ball guide / deflector",pn:["970056"],q:"Per gang",d:"Strips balls out of the disc gaps and guides them into the basket.",w:"Bent or broken guide: balls ride round the roller instead of dropping into the basket."},
+castor:{n:"HD castor with wheel, complete",pn:["303200"],q:"Per gang",d:"Swivel castor that carries the gang. Wheel complete is 303220; tire is 303240; tube is 303250.",w:"Flat tire, worn axle bolt or axle hole, stiff swivel, wheel wobble. See the Wheels section below for photos of our own castor and the repair walkthrough.",x:["303210","303220","303240","303250"]}
+};
+const LIST=[
+["310005","Heavy Duty 3-Gang picker, complete (product code)","1"],
+["310060","Complete Multiflex picker section","3"],["310201","Welded frame (gang)","3"],
+["PDM0094","Complete Multiflex pick-up roller","3"],["312052","Multiflex disc","42 (14 per roller)"],
+["302040","Rubber end disc","Per roller"],["PDM0095","End flange with sealed bearing","Per roller"],["PDM0057","Short axle","Per roller"],
+["OFM0012","Plastic picker basket","6"],["300400","Metal picker basket","6"],["970056","Ball guide / deflector","Per gang"],
+["313100","HD main beam","1"],["305001","A-frame, complete","1"],["305300","Female ball hitch","2"],
+["303200","HD castor with wheel, complete","Per gang"],["303210","HD castor only (no wheel)","Per gang"],["303220","HD wheel, complete (tire and tube)","Per gang"],["303240","HD tire","Per wheel"],["303250","HD tube","Per wheel"]
+];
+
+/* ---------- Diagram ---------- */
+const H=[["hitch",36,19,"Hitch & pivot"],["aframe",45,33,"A-frame"],["beam",63,28,"Main beam"],["castor",32,35,"Castor wheel","l"],["basket",15,52,"Basket"],["frame",42,56,"Gang frame"],["disc",30,64,"Multiflex discs"],["roller",14,68,"Roller end & bearing"]];
+const dg=$('#dg');
+dg.insertAdjacentHTML('beforeend',H.map(h=>`<button class="hot ${h[4]||''}" data-k="${h[0]}" style="left:${h[1]}%;top:${h[2]}%" aria-label="${h[3]}"><i></i><span>${h[3]}</span></button>`).join(''));
+const pick=k=>{
+ document.querySelectorAll('.hot').forEach(h=>h.classList.toggle('on',h.dataset.k===k));
+ document.querySelectorAll('.hot2').forEach(h=>h.style.background=h.dataset.k===k?'var(--sc)':'');
+ const p=P[k];
+ $('#info').innerHTML=`<h3>${p.n}</h3>${p.pn.map(n=>`<span class="pn">${n}</span>`).join('')}${(p.x||[]).map(n=>`<span class="pn" style="background:#666">${n}</span>`).join('')}
+ <p class="w"><b>What it does:</b> ${p.d}</p><p class="w"><b>Signs of wear:</b> ${p.w}</p><p class="w"><b>On a 3-gang:</b> ${p.q}</p>
+ <button data-add="${p.pn[0]}">Add ${p.pn[0]} to order list</button>`;
+};
+document.addEventListener('click',e=>{const h=e.target.closest('.hot,.hot2');if(h)pick(h.dataset.k)});
+
+/* ---------- Wheels ---------- */
+const W={
+mount:{n:"Mount plate and nuts",pn:[],d:"The castor's top plate is bolted to a mounting plate on the gang frame with four nuts. That joint carries the whole weight of the gang.",w:"Loose or missing nuts, rust eating the threads, the castor rocking on its plate.",f:"Check all four nuts are tight. The manual says to replace rusted nuts and bolts each season."},
+swivel:{n:"HD castor (swivel and arm, no wheel)",pn:["303210"],d:"The swivel bearing and the single arm that holds the wheel. Order with a wheel as 303200 (castor with wheel, complete).",w:"Swivel gritty or stiff, play between the top plate and the arm, arm bent or cracked, axle hole worn oval.",f:"Grease the swivel if it has a fitting. If it stays stiff, or the arm or axle hole is damaged, replace the castor."},
+arm:{n:"Single castor arm",pn:["303210"],d:"Our castors hang the wheel off one arm rather than a two-sided fork. All of the load goes through one axle bolt and one hole, so that's the place to watch.",w:"Arm bent so the wheel leans, cracks near the swivel, rust flaking through the galvanizing.",f:"A bent or cracked arm can't be straightened safely: replace the castor (303210)."},
+bolt:{n:"Axle bolt",pn:[],d:"One hex bolt through the arm into the wheel hub. The head on ours is stamped 8.8, a metric strength grade.",w:"Bolt loose, bent, or worn shiny and thin where the hub turns; wheel clunks when rocked.",f:"Keep it tight. Replace a worn bolt with the same size and at least grade 8.8; take the old one to the hardware store to match it, or ask Range Servant."},
+rim:{n:"Rim bolts",pn:[],d:"The small bolts on the rim face appear to hold a two-piece rim together, which is how the tire comes off.",w:"Loose or missing rim bolts, rust around them.",f:"Only loosen rim bolts when the tire is completely flat, with the valve core out. A split rim with air in it can fly apart."},
+tire:{n:"Tire: 260 × 85, tube type",pn:["303240"],d:"Cheng Shin 4-ply knobby tire, tube type, on a 2.15 standard rim. The sidewall allows 50 psi, but Range Servant's limit for the picker is 35 psi.",w:"Cracked or weather-checked sidewall, worn or chunked tread, tire sitting unevenly on the rim.",f:"Replace the tire if the sidewall is cracked through or cords show. Inflate to 35 psi, not the sidewall's 50."},
+hole:{n:"Axle hole in the arm",pn:["303210"],d:"The hole the axle bolt passes through. In our photo it looks worn oval rather than round, with bright metal where the bolt has been rubbing.",w:"Hole egg-shaped or bigger than the bolt, wheel clunks or wobbles even with the bolt tight, bolt wearing a groove.",f:"A worn hole can't be fixed with a bigger bolt or a shim. Replace the castor (303210), and fit a new bolt with it. Running it worn will snap the bolt or tear the arm."},
+bearing:{n:"Hub bearing",pn:["303220"],d:"Our wheel hub runs on sealed ball bearings, visible once the axle bolt is out. Sealed bearings don't take grease.",w:"Gritty or rough when you spin the wheel, play in the hub, rust weeping from the seal.",f:"Swap the complete wheel (303220), which comes with its bearings."},
+tube:{n:"HD inner tube",pn:["303250"],d:"Our tires are tube type, so the tube holds the air. Most flats are a punctured or pinched tube, not a bad tire.",w:"Tire goes soft overnight, or after picking near the range edge.",f:"Replace the tube and find the thorn or wire inside the tire that caused it."},
+grease:{n:"Grease fittings",pn:[],d:"The manual calls for greasing the fittings on all wheels and swivel castors. On ours, look for a fitting on the swivel housing; the wheel hub uses sealed bearings.",w:"Swivel stiff or squeaking, dry or rusted fitting.",f:"Wipe the fitting and pump grease until fresh grease shows. If you can't find a fitting, ask Range Servant how the swivel is lubricated."},
+wheel:{n:"HD wheel, complete (with tire and tube)",pn:["303220"],d:"Rim, hub bearings, tire and tube as one unit. Keep one on the shelf so a flat is a quick swap.",w:"Bent rim, rough bearings, repeated flats.",f:"Swap the whole wheel, then fix the old one's tube or tire at the bench."}
+};
+const PH={on:{src:"castor-on.jpg",alt:"One of our picker castors on the bench: galvanized mount plate, swivel, single arm and knobby tire",d:[["mount",83,21,"Mount plate & nuts",1],["swivel",71,31,"Swivel",1],["arm",77,46,"Castor arm",1],["rim",42,52,"Rim bolt"],["bolt",46,62,"Axle bolt (8.8)"],["tire",20,56,"Tire 260×85"]]},
+off:{src:"castor-off.jpg",alt:"The same castor with the axle bolt removed, showing the hub bearing and a worn axle hole in the arm",d:[["mount",37,23,"Mount plate"],["swivel",41,33,"Swivel"],["tire",68,44,"Tire markings",1],["bearing",64,59,"Hub bearing",1],["hole",56,72,"Worn axle hole"]]}};
+let ph='on',wk='';
+const wpick=k=>{wk=k;
+ document.querySelectorAll('.dot,.xtra button').forEach(h=>h.classList.toggle('on',h.dataset.w===k));
+ const p=W[k];
+ $('#winfo').innerHTML=`<h3>${p.n}</h3>${p.pn.map(n=>`<span class="pn">${n}</span>`).join('')||'<span class="note">No separate part number in the manual</span>'}
+ <p><b>What it does:</b> ${p.d}</p><p><b>Signs of trouble:</b> ${p.w}</p><p><b>Fix:</b> ${p.f}</p>${p.pn[0]?`<button class="pri" data-add="${p.pn[0]}">Add ${p.pn[0]} to order list</button>`:''}`;
+};
+const drawPh=()=>{const P2=PH[ph];
+ $('#cph').innerHTML=`<img src="${P2.src}" width="1000" height="1333" alt="${P2.alt}">`+P2.d.map(d=>`<button class="dot ${d[4]?'l':''} ${d[0]===wk?'on':''}" data-w="${d[0]}" style="left:${d[1]}%;top:${d[2]}%" aria-label="${d[3]}"><i></i><span>${d[3]}</span></button>`).join('');
+ document.querySelectorAll('.ptab button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ph===ph));
+};
+document.querySelector('.ptab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ph=b.dataset.ph;drawPh()});
+document.addEventListener('click',e=>{const h=e.target.closest('.dot,.xtra button');if(h)wpick(h.dataset.w)});
+drawPh();
+
+const wheelSvg=(o={})=>`<svg viewBox="0 0 150 130" aria-hidden="true">${o.w||`<circle cx="75" cy="82" r="40" fill="#262626"/><circle cx="75" cy="82" r="22" fill="#c9b98a"/><circle cx="75" cy="82" r="7" fill="#cfd3d6"/>`}<rect x="36" y="4" width="80" height="9" fill="#cfd3d6" stroke="#555" stroke-width="2"/><rect x="62" y="13" width="28" height="9" fill="#cfd3d6" stroke="#555" stroke-width="2"/><path d="M58 22 h50 l-20 62 a8 8 0 0 1 -16 0 z" fill="#d8d2c4" stroke="#555" stroke-width="2"/><circle cx="80" cy="82" r="5" fill="#9aa0a6" stroke="#444" stroke-width="1.5"/>${o.post||''}</svg>`;
+const SY=[
+{t:"Worn axle hole",img:"castor-hole.jpg",alt:"Close-up of our castor arm with the axle hole worn oval",
+ c:"The hole in the arm is egg-shaped, with bright metal where the bolt rubs. The wheel clunks when you rock it even with the bolt tight. (This is one of our castors.)",f:"Replace the castor (303210) with a new axle bolt. Don't shim it or fit a bigger bolt."},
+{t:"Flat or soft tire",s:wheelSvg({w:`<path d="M35 82 a40 40 0 0 1 80 0 q0 26 -12 34 h-56 q-12 -8 -12 -34z" fill="#262626"/><circle cx="75" cy="80" r="22" fill="#c9b98a"/>`,post:`<path d="M20 124 h110" stroke="#cc0033" stroke-width="3"/>`}),
+ c:"Tire bulges flat at the bottom; picker pulls to one side or a gang drags.",f:"Check with a gauge and inflate to 35 psi. If it's soft again tomorrow, replace the tube (303250)."},
+{t:"Loose or worn axle bolt",img:"castor-bolt.jpg",alt:"Close-up of the hex axle bolt through the castor arm",
+ c:"Bolt head not tight to the arm, rust streaks or shiny wear around it, wheel rocks side to side.",f:"Tighten it. If the shank is worn thin or bent, replace it with the same size, grade 8.8 or better, and check the hole for wear."},
+{t:"Cracked or cut sidewall",s:wheelSvg({post:`<path d="M42 70 l8 6 -6 6 8 6 -6 6" stroke="#cc0033" stroke-width="3" fill="none"/>`}),
+ c:"Spider cracks or a cut in the tire wall; tube may bulge through.",f:"Replace the tire (303240) and tube together. Don't run it."},
+{t:"Castor won't swivel",s:wheelSvg({post:`<path d="M26 18 a50 14 0 1 0 100 0" stroke="#cc0033" stroke-width="3" fill="none"/><path d="M40 2 l70 26 M110 2 l-70 26" stroke="#cc0033" stroke-width="4"/>`}),
+ c:"Gang skids sideways on turns or plows turf when backing up.",f:"Grease the swivel if it has a fitting and work it by hand. Still stiff: replace the castor (303210)."},
+{t:"Rough or noisy hub",s:wheelSvg({post:`<path d="M124 58 q10 -6 4 -14 q10 -4 6 -14 M26 58 q-10 -6 -4 -14 q-10 -4 -6 -14" stroke="#cc0033" stroke-width="3" fill="none"/>`}),
+ c:"Grinding or rumble when you spin the wheel; play in the hub.",f:"The hub has sealed bearings that can't be greased. Swap the wheel (303220)."},
+{t:"Debris wrapped on axle",s:wheelSvg({post:`<path d="M62 76 q15 -10 30 0 q-15 10 -30 0 m0 6 q15 -10 30 0 m-30 6 q15 -10 30 0" stroke="#3b8f2a" stroke-width="3" fill="none"/>`}),
+ c:"Grass, twine or netting wound around the hub; wheel turns hard.",f:"Unhitch and cut it free with a hook knife. Check after every run near the netting."},
+{t:"Loose mount plate",s:wheelSvg({post:`<path d="M30 8 l-10 -4 M122 8 l10 -4" stroke="#cc0033" stroke-width="3"/><circle cx="42" cy="8" r="3" fill="#cc0033"/><circle cx="110" cy="8" r="3" fill="#cc0033"/>`}),
+ c:"Castor rocks where it bolts to the gang frame; nuts loose or rusted.",f:"Tighten all four nuts. Replace rusted nuts and bolts (the manual's seasonal check)."}
+];
+$('#sy').innerHTML=SY.map(x=>`<div class="c">${x.img?`<img src="${x.img}" alt="${x.alt}" width="600" height="600">`:x.s}<h3>${x.t}</h3><p><b>Looks like:</b> ${x.c}</p><p class="fx"><b>Fix:</b> ${x.f}</p></div>`).join('');
+
+const ST=[
+{t:"Make it safe",d:"Park on flat ground, set the cart's parking brake, turn the cart off and unhitch the picker. Empty the baskets so the gang is light.",w:"Never work under a picker that's still hitched to a running cart.",s:`<rect x="40" y="70" width="140" height="70" rx="10" fill="#cfd3d6" stroke="#555" stroke-width="2"/><circle cx="75" cy="150" r="22" fill="#262626"/><circle cx="150" cy="150" r="22" fill="#262626"/><path d="M180 110 h40" stroke="#555" stroke-width="6"/><path d="M226 98 l20 24 M246 98 l-20 24" stroke="#cc0033" stroke-width="6"/><text x="40" y="50" font-size="16" font-weight="700" fill="#cc0033">BRAKE ON · UNHITCHED</text>`},
+{t:"Lift the gang",d:"Raise the gang just enough for the tire to clear the ground, using a jack or a lift bar. Put a stand or solid block under the frame before you reach in.",w:"Don't trust a jack alone. Block the frame.",s:`<rect x="60" y="60" width="180" height="24" rx="4" fill="#cfd3d6" stroke="#555" stroke-width="2"/><rect x="200" y="84" width="40" height="80" fill="#a0522d"/><path d="M90 84 v40" stroke="#555" stroke-width="6"/><circle cx="90" cy="140" r="30" fill="#262626"/><path d="M40 190 h220" stroke="#555" stroke-width="3"/><path d="M90 182 v-8" stroke="#cc0033" stroke-width="3"/><text x="104" y="186" font-size="14" fill="#cc0033">clear of ground</text>`},
+{t:"Remove the axle bolt",d:"Our castors have one arm, so the wheel hangs on a single hex bolt (stamped 8.8) through the arm into the hub. Support the wheel with one hand and undo the bolt. Keep any washers or spacers in the order they came off.",w:"The wheel drops free as the bolt comes out. Hold it.",img:"castor-bolt.jpg",alt:"The axle bolt through the castor arm"},
+{t:"Take the wheel off and check the hole",d:"Slide the wheel off. Look at the hole in the arm: it should be round and the same size as the bolt. An oval, worn hole like this one means the castor (303210) needs replacing, not just the tire. If you have a spare wheel (303220), fit it now and skip to the last step.",w:"Don't refit a wheel to a worn hole. It will snap the bolt or tear the arm.",img:"castor-hole.jpg",alt:"Our castor arm with the axle hole worn oval"},
+{t:"Let all the air out",d:"Remove the valve core so the tire is completely flat. Then undo the small rim bolts, which hold the two halves of the rim together, and separate the halves.",w:"Never loosen rim bolts with any air in the tire. A split rim under pressure can fly apart. Wear safety glasses.",s:`<circle cx="150" cy="110" r="80" fill="#262626"/><circle cx="150" cy="110" r="48" fill="#c9b98a"/><circle cx="150" cy="110" r="14" fill="#cfd3d6"/><g fill="#7d8389" stroke="#333"><circle cx="150" cy="78" r="6"/><circle cx="182" cy="110" r="6"/><circle cx="150" cy="142" r="6"/><circle cx="118" cy="110" r="6"/></g><path d="M150 30 v-16" stroke="#111" stroke-width="6"/><text x="160" y="22" font-size="14" font-weight="700" fill="#cc0033">0 psi first</text>`},
+{t:"Pull the tube and find the cause",d:"Take out the old tube. Run a gloved hand slowly around the inside of the tire to find the thorn, wire or tee that caused the flat, and check the rim for sharp edges.",w:"If you skip this, the new tube goes flat too.",s:`<circle cx="110" cy="110" r="70" fill="#262626"/><circle cx="110" cy="110" r="42" fill="#c9b98a"/><circle cx="230" cy="110" r="44" fill="none" stroke="#4a4a4a" stroke-width="14"/><circle cx="196" cy="86" r="7" fill="none" stroke="#cc0033" stroke-width="3"/><text x="180" y="190" font-size="14" fill="#cc0033">find the leak</text>`},
+{t:"Fit the new tube and close the rim",d:"Put just enough air in the new tube (303250) to give it shape and fit it in the tire with the valve through the rim hole. Bring the rim halves together, making sure the tube isn't caught between them, and tighten the rim bolts evenly in a cross pattern.",w:"A tube pinched between the rim halves will burst when you inflate it.",s:`<circle cx="150" cy="110" r="78" fill="#262626"/><circle cx="150" cy="110" r="58" fill="none" stroke="#666" stroke-width="10" stroke-dasharray="6 6"/><circle cx="150" cy="110" r="46" fill="#c9b98a"/><path d="M150 32 v-18" stroke="#111" stroke-width="6"/><g fill="#7d8389"><circle cx="150" cy="80" r="6"/><circle cx="180" cy="110" r="6"/><circle cx="150" cy="140" r="6"/><circle cx="120" cy="110" r="6"/></g>`},
+{t:"Inflate to 35 psi and refit",d:"Inflate to 35 psi, Range Servant's limit for the picker, even though the sidewall says 50. Check the valve sits straight. Refit the wheel on the arm, tighten the axle bolt, spin it to check it runs true, lower the gang and test-drive with empty baskets.",w:"35 psi maximum. The sidewall's 50 psi is the tire's own limit, not the picker's.",s:`<circle cx="150" cy="120" r="70" fill="#262626"/><circle cx="150" cy="120" r="40" fill="#c9b98a"/><circle cx="150" cy="120" r="10" fill="#cfd3d6"/><path d="M120 14 h70 l-24 104 a10 10 0 0 1 -20 0 z" fill="#d8d2c4" stroke="#555" stroke-width="2"/><text x="186" y="210" font-size="18" font-weight="700" fill="#cc0033">35 psi</text>`}
+];
+let ws=0;
+const wdraw=()=>{const s=ST[ws];
+ $('#wpic').innerHTML=s.img?`<img src="${s.img}" alt="${s.alt}" width="600" height="600">`:`<svg viewBox="0 0 300 220" role="img" aria-label="Step illustration">${s.s}</svg>`;
+ $('#wsn').textContent=`Step ${ws+1} of ${ST.length}`;
+ $('#wbar').innerHTML=ST.map((_,i)=>`<i class="${i<=ws?'on':''}"></i>`).join('');
+ $('#wst').textContent=s.t;$('#wsd').textContent=s.d;
+ $('#wsw').innerHTML=s.w?`<div class="warn"><b>Watch out:</b> ${s.w}</div>`:'';
+ $('#wprev').disabled=ws===0;$('#wnext').textContent=ws===ST.length-1?'Start over':'Next step';
+};
+$('#wprev').addEventListener('click',()=>{if(ws>0){ws--;wdraw()}});
+$('#wnext').addEventListener('click',()=>{ws=ws===ST.length-1?0:ws+1;wdraw()});
+wdraw();
+
+/* ---------- Troubleshooter ---------- */
+const T=[
+{s:"Leaves balls behind / won't pick up",c:[
+ ["Check the grass height","Grass long enough to cover the balls stops the discs reaching them. Mow the range, then try again."],
+ ["Check your speed","Drive at about 6–8 mph. Much slower or faster and balls get pushed instead of picked."],
+ ["Clear debris between the discs","Stones, broken balls and pinecones wedge in the disc gaps and hold them open."],
+ ["Inspect the discs","Cracked, torn or soft discs can't grip a ball. Note the roller and replace with part 312052."],
+ ["Check the sections, baskets and connecting rods","Make sure each gang is pinned on, baskets are seated and no connecting rod is bent."]]},
+{s:"Won't roll / drags or skids",c:[
+ ["Check the wheels and tire","Look for a flat. Inflate the front tire to no more than 35 psi."],
+ ["Clear the roller and wheels","Pull out anything lodged in the roller ends or wrapped around the wheels."],
+ ["Spin the roller by hand","It should turn freely. Grinding or wobble at the ends points to the sealed-bearing end flange (PDM0095)."],
+ ["Look for parts scraping the ground","A bent frame, low basket or loose deflector can drag on the turf."],
+ ["Rock each wheel","Grab the top of each tire and rock it. A clunk means a loose axle bolt or a worn axle hole; see the Wheels section."],["Grease the swivels","A stiff swivel stops the gang tracking. Grease any swivel fitting. The wheel hubs have sealed bearings: a rough hub means swap the wheel."]]},
+{s:"Balls pick up but don't land in the basket",c:[
+ ["Check the connecting rods","The manual's first check: a broken connecting rod stops balls being guided out."],
+ ["Check the deflector / ball guide","A bent or broken guide (970056) lets balls ride round the roller."],
+ ["Check basket position","Baskets must sit fully in their cradle, tight behind the roller."],
+ ["Check basket load","Empty baskets before they overflow. The picker holds about 2,400 balls total."]]},
+{s:"Cracked or missing discs",c:[
+ ["Count the damage","Note which gang and how many discs. Each roller has 14 discs (part 312052)."],
+ ["Check the date","Multiflex discs are under a 2-year warranty. Find the purchase date before ordering."],
+ ["Check the end discs and locking nuts","Look at the rubber end discs (302040) and make sure the locking nuts are tight."],
+ ["Call Range Servant","For disc or roller replacement, call 800-878-8050 with photos and part numbers. Ask them to walk you through the swap."]]},
+{s:"Jerks, clunks or wanders behind the cart",c:[
+ ["Check the hitch","Make sure the female ball hitch (305300) is fully seated and locked on the cart ball."],
+ ["Grease the A-frame ball fitting","A dry pivot makes the picker jerk on turns."],
+ ["Check the cotter and split pins","Every section should be pinned to the main beam. Replace missing pins before driving."],
+ ["Check the chain links","The nut on each chain link must not be so tight that the chain can't move."]]}
+];
+let cur=0,done=[];
+const renderSyms=()=>{$('#syms').innerHTML=T.map((t,i)=>`<button data-s="${i}" aria-pressed="${i===cur}">${t.s}</button>`).join('')};
+const renderSteps=()=>{
+ const t=T[cur];const fixedAt=done.indexOf('y');
+ $('#steps').innerHTML=`<h3>${t.s}</h3>`+t.c.map((c,i)=>`<div class="step ${done[i]?'ok':''}"><div class="n">${i+1}</div><div><b>${c[0]}</b><div>${c[1]}</div>
+ <div class="a"><button data-r="${i}" data-v="y">That fixed it</button><button data-r="${i}" data-v="n">Checked, still a problem</button></div></div></div>`).join('')+
+ `<div class="res" id="res"></div>`;
+ const r=$('#res');
+ if(fixedAt>-1){r.style.display='block';r.innerHTML=`<b>Fixed at step ${fixedAt+1}.</b> Test-drive with empty baskets, then log the repair. If you used parts, add them to the order list so stock gets replaced.`}
+ else if(done.length===t.c.length&&done.every(Boolean)){r.style.display='block';r.innerHTML=`<b>Every check done and still not fixed.</b> Tag the picker out of service and call Range Servant at <b>800-878-8050</b>. Tell them which checks you've already done.`}
+};
+$('#syms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.s;done=[];renderSyms();renderSteps()});
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;done[+b.dataset.r]=b.dataset.v;renderSteps()});
+renderSyms();renderSteps();
+
+/* ---------- Maintenance ---------- */
+const M=[
+{t:"After every run",k:"run",i:["Remove stones, broken balls and pinecones from between the discs","Empty all six baskets","Look over discs, baskets and connecting rods for damage"]},
+{t:"Monthly",k:"mon",i:["Hose down the baskets and rollers to remove gravel and sand","If synthetic fertilizer was applied, wash the whole machine","Check front tire pressure (max 35 psi)"]},
+{t:"Each season",k:"sea",i:["Check that the locking nuts are tight","Inspect the vibration damper and every disc; replace cracked ones","Lubricate nuts and bolts; replace any rusted ones","Grease all fittings (list below)","Clean thoroughly before winter storage; store frost-free"]}
+];
+const ck=st.get('rp-care',{});
+const renderCare=()=>{$('#cols').innerHTML=M.map(m=>`<div class="card"><h3>${m.t}<small>${m.i.filter((_,j)=>ck[m.k+j]).length}/${m.i.length}</small></h3>${m.i.map((x,j)=>`<label class="chk"><input type="checkbox" data-c="${m.k+j}" ${ck[m.k+j]?'checked':''}><span>${x}</span></label>`).join('')}<button class="reset" data-z="${m.k}">Reset</button></div>`).join('')};
+$('#cols').addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;ck[c]=e.target.checked;st.set('rp-care',ck);renderCare()});
+$('#cols').addEventListener('click',e=>{const z=e.target.dataset.z;if(!z)return;Object.keys(ck).forEach(k=>{if(k.startsWith(z))delete ck[k]});st.set('rp-care',ck);renderCare()});
+renderCare();
+$('#grease').innerHTML=["Ball fitting on the A-frame","Grease fittings on every wheel","Grease fittings on every swivel castor","Frame connection points at the main beam"].map(x=>`<li>${x}</li>`).join('');
+
+/* ---------- Parts list & order ---------- */
+const ord=st.get('rp-order',{});
+const name=pn=>(LIST.find(r=>r[0]===pn)||[])[1]||pn;
+const renderParts=()=>{
+ const q=$('#q').value.trim().toLowerCase();
+ $('#pt').innerHTML=LIST.filter(r=>!q||(r[0]+' '+r[1]).toLowerCase().includes(q)).map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><button class="add ${ord[r[0]]?'in':''}" data-add="${r[0]}">${ord[r[0]]?'Added':'Add'}</button></td></tr>`).join('')||`<tr><td colspan="4" class="mut">No parts match.</td></tr>`;
+};
+const renderOrder=()=>{
+ const ks=Object.keys(ord);const has=ks.length>0;
+ $('#ol').innerHTML=has?`<table><thead><tr><th>Part</th><th>Qty</th><th></th></tr></thead><tbody>${ks.map(k=>`<tr><td><b>${k}</b> ${name(k)}</td><td><input class="qty" type="number" min="1" value="${ord[k]}" data-q="${k}" aria-label="Quantity for ${k}"></td><td><button class="add" data-rm="${k}">Remove</button></td></tr>`).join('')}</tbody></table>`:'Nothing added yet.';
+ const txt=`Parts request – Rutgers University Golf Course\n777 Hoes Lane, Piscataway, NJ\nMachine: Range Servant Heavy Duty 3-Gang picker (310005)\n\n`+ks.map(k=>`${ord[k]} x ${k} – ${name(k)}`).join('\n');
+ $('#otxt').textContent=txt;['#otxt','#copy','#clr'].forEach(s=>$(s).hidden=!has);
+};
+const add=pn=>{ord[pn]=ord[pn]||1;st.set('rp-order',ord);renderParts();renderOrder();$('#cmsg').textContent=`${pn} added to order list.`};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);return}
+ const r=e.target.closest('[data-rm]');if(r){delete ord[r.dataset.rm];st.set('rp-order',ord);renderParts();renderOrder()}
+});
+$('#ol').addEventListener('change',e=>{const k=e.target.dataset.q;if(!k)return;ord[k]=Math.max(1,+e.target.value||1);st.set('rp-order',ord);renderOrder()});
+$('#q').addEventListener('input',renderParts);
+$('#clr').addEventListener('click',()=>{Object.keys(ord).forEach(k=>delete ord[k]);st.set('rp-order',ord);renderParts();renderOrder();$('#cmsg').textContent=''});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#otxt').textContent);$('#cmsg').textContent='Copied. Paste it into an email or the Range Servant contact form.'}catch(err){$('#cmsg').textContent='Copy was blocked. Select the text above and copy it by hand.'}});
+renderParts();renderOrder();
+
+/* ---------- Quiz ---------- */
+const Q=[
+["What speed should you drive while picking?",["3–4 mph","6–8 mph","12–15 mph"],1,"The manual recommends about 6–8 mph for every Heavy Duty model."],
+["What's the most air the front tire should hold?",["20 psi","35 psi","50 psi"],1,"Maximum 2.5 bar, which is about 35 psi."],
+["What must you do after every pick-up run?",["Grease every fitting","Clear debris from between the discs","Pressure-wash the whole machine"],1,"Stones, broken balls and pinecones left in the discs stop it picking."],
+["Balls are lifted but miss the basket. What do you check first?",["Tire pressure","The connecting rods","Cart speed"],1,"The manual's first check is for broken connecting rods, then the deflector."],
+["After a repair, how do you test the picker?",["Run it with full baskets","Test-drive with empty baskets","No test needed"],1,"Always test-drive without balls in the baskets after repairs or maintenance."]
+];
+const ans=[];
+const renderQuiz=()=>{
+ $('#qz').innerHTML=Q.map((q,i)=>`<div class="qq"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>{let c='';if(ans[i]!==undefined){if(j===q[2])c='y';else if(j===ans[i])c='x'}return `<button data-qi="${i}" data-o="${j}" class="${c}" ${ans[i]!==undefined?'disabled':''}>${o}</button>`}).join('')}</div>${ans[i]!==undefined?`<div class="why">${ans[i]===q[2]?'Correct. ':'Not quite. '}${q[3]}</div>`:''}</div>`).join('');
+ const n=ans.filter(v=>v!==undefined).length;
+ $('#score').textContent=n===Q.length?`Score: ${Q.filter((q,i)=>ans[i]===q[2]).length} of ${Q.length}`:'';
+};
+$('#qz').addEventListener('click',e=>{const b=e.target.closest('button[data-qi]');if(!b)return;ans[+b.dataset.qi]=+b.dataset.o;renderQuiz()});
+renderQuiz();
+}
+</script>
+</body>
+</html>
