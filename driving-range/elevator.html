@@ -27,59 +27,13 @@
 <p class="note" style="color:#aaa;margin-top:14px">Check the identification plate on your elevator for its model and serial number before ordering a belt: belt length depends on the model.</p>
 </div>
 <div>
-<div class="ill">
-<svg viewBox="0 0 800 520" role="img" aria-label="Illustrated elevator between the washer and the dispenser, with clickable parts">
-<g stroke-linejoin="round" stroke-linecap="round">
-<path d="M20 496 H780" stroke="#bbb" stroke-width="3"/>
-<g opacity=".55"><rect x="20" y="330" width="130" height="120" rx="10" fill="#d6d9dc" stroke="#888" stroke-width="2"/><circle cx="85" cy="380" r="40" fill="#c9cdd1" stroke="#888" stroke-width="2"/><path d="M40 450 L30 496 M130 450 L140 496" stroke="#999" stroke-width="8"/></g>
-<text x="40" y="320">Washer</text>
-<path d="M140 395 L230 412" stroke="#b5b9bd" stroke-width="14"/>
-<g class="hs" data-k="tray" tabindex="0">
-<path class="o" d="M200 380 H360 V450 H250 Z" fill="#d6d9dc" stroke="#666" stroke-width="3"/>
-<g fill="#fff" stroke="#bbb"><circle cx="300" cy="432" r="9"/><circle cx="322" cy="436" r="9"/><circle cx="278" cy="428" r="9"/></g>
-<text x="196" y="372">Ball tray</text>
-</g>
-<g class="hs" data-k="panels" tabindex="0">
-<rect class="o" x="360" y="40" width="110" height="440" rx="6" fill="#e4e6e8" stroke="#777" stroke-width="3"/>
-</g>
-<g class="hs" data-k="belt" tabindex="0">
-<rect class="o" x="378" y="60" width="74" height="380" fill="#2f6b4a" stroke="#1d4a32" stroke-width="2"/>
-<g stroke="#cfe3d6" stroke-width="4">
-<path d="M378 90 h74 M378 130 h74 M378 170 h74 M378 210 h74 M378 250 h74 M378 290 h74 M378 330 h74 M378 370 h74 M378 410 h74"/>
-</g>
-<g fill="#fff"><circle cx="400" cy="120" r="8"/><circle cx="426" cy="200" r="8"/><circle cx="404" cy="280" r="8"/><circle cx="430" cy="360" r="8"/><circle cx="410" cy="400" r="8"/></g>
-<text x="250" y="180">Conveyor belt</text><text x="250" y="198" style="font-size:12px;fill:#555">with ball ledges</text>
-</g>
-<g class="hs" data-k="motor" tabindex="0">
-<circle class="o" cx="415" cy="62" r="26" fill="#6e747a" stroke="#444" stroke-width="2"/><circle cx="415" cy="62" r="8" fill="#aaa"/>
-<text x="290" y="40">Motor (top)</text>
-</g>
-<g class="hs" data-k="drum" tabindex="0">
-<circle class="o" cx="415" cy="450" r="22" fill="#9aa0a6" stroke="#444" stroke-width="2"/>
-<path d="M384 466 v18 M446 466 v18" stroke="#333" stroke-width="5"/>
-<text x="480" y="470">Adjustable bottom drum</text><text x="480" y="488" style="font-size:12px;fill:#555">belt tension bolts</text>
-</g>
-<g class="hs" data-k="chute" tabindex="0">
-<path class="o" d="M470 44 L600 110 L592 126 L470 66 Z" fill="#d6d9dc" stroke="#666" stroke-width="3"/>
-<text x="500" y="38">Ball duct</text>
-</g>
-<g class="hs" data-k="control" tabindex="0">
-<rect class="o" x="306" y="230" width="52" height="78" rx="5" fill="#f3f3f3" stroke="#666" stroke-width="2"/>
-<circle cx="332" cy="256" r="9" fill="#1b8a3a"/><circle cx="332" cy="284" r="9" fill="#cc0033"/>
-<text x="180" y="262" style="font-size:13px">Control box</text><text x="166" y="278" style="font-size:12px;fill:#555">green start, red stop</text>
-</g>
-<g opacity=".55"><path d="M580 120 L770 120 L760 470 L590 470 Z" fill="#c9cdd1" stroke="#888" stroke-width="2"/><path d="M570 120 L640 70 H710 L780 120" fill="#d6d9dc" stroke="#888" stroke-width="2"/></g>
-<text x="620" y="420">Dispenser</text>
-<g class="hs" data-k="sensor" tabindex="0">
-<rect class="o" x="690" y="130" width="36" height="22" rx="4" fill="#1f62b8" stroke="#123c73" stroke-width="2"/>
-<path d="M690 141 h-60" stroke="#cc0033" stroke-width="2" stroke-dasharray="5 4"/>
-<text x="640" y="176" style="font-size:13px">Full sensor</text>
-</g>
-</g>
-</svg>
+<div class="ill" style="position:relative;padding:0;overflow:hidden">
+<img src="elevator-photo.jpg" width="726" height="768" alt="Range Servant ball elevator: tall column with an open-front belt carrying balls on ledges, control box on the left side, ball tray and bottom drum at the base" style="width:100%;height:auto;display:block">
+<div id="dots"></div>
 </div>
-<div class="info" id="info" aria-live="polite"><h3>Pick a part</h3><p>Tap the ball tray, conveyor belt, motor, bottom drum, ball duct, control box, outer panels or the full sensor.</p></div>
-<div style="display:flex;gap:12px;align-items:center;margin-top:12px"><img src="elevator-ours.jpg" width="100" height="100" alt="Our ball elevator: tall column with an open-front green belt carrying balls, control box on the left side and the ball tray at the bottom" style="border-radius:8px;flex:none;background:#fff"><p class="note" style="color:#aaa;margin:0">Our elevator (left): open-front belt with ball ledges, control box on the left side of the column, ball tray at the bottom. The drawing shows it between the washer and the dispenser. Part numbers are from the Range Servant elevator manual's spare parts lists.</p></div>
+<div class="xtra">Not in the photo: <button class="hs" data-k="chute">Ball duct (top)</button><button class="hs" data-k="sensor">Full sensor (in the dispenser)</button></div>
+<div class="info" id="info" aria-live="polite"><h3>Pick a part</h3><p>Tap a red dot on the photo: motor, belt, outer panels, control box, ball tray or bottom drum. The ball duct and full sensor have buttons under the photo.</p></div>
+<p class="note" style="color:#aaa">Our type of elevator: open-front belt with ball ledges, control box on the left of the column, ball tray at the bottom. Part numbers are from the Range Servant elevator manual's spare parts lists.</p>
 </div>
 </div></section>
 
@@ -92,6 +46,58 @@
 <div><b>3</b><h3>Lift</h3><p>The belt carries the balls up on its ledges at up to 500 a minute and tips them through the ball duct into the dispenser.</p></div>
 <div><b>4</b><h3>Auto stop</h3><p>When the dispenser is full, the photo sensor shuts off the elevator and the washer together. That's normal, not a fault.</p></div>
 </div>
+<div class="ill" style="margin-top:20px;max-width:900px">
+<svg viewBox="0 0 800 520" role="img" aria-label="Illustrated elevator between the washer and the dispenser, with clickable parts">
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 496 H780" stroke="#bbb" stroke-width="3"/>
+<g opacity=".55"><rect x="20" y="330" width="130" height="120" rx="10" fill="#d6d9dc" stroke="#888" stroke-width="2"/><circle cx="85" cy="380" r="40" fill="#c9cdd1" stroke="#888" stroke-width="2"/><path d="M40 450 L30 496 M130 450 L140 496" stroke="#999" stroke-width="8"/></g>
+<text x="40" y="320">Washer</text>
+<path d="M140 395 L230 412" stroke="#b5b9bd" stroke-width="14"/>
+<g class="hs2" data-k="tray">
+<path class="o" d="M200 380 H360 V450 H250 Z" fill="#d6d9dc" stroke="#666" stroke-width="3"/>
+<g fill="#fff" stroke="#bbb"><circle cx="300" cy="432" r="9"/><circle cx="322" cy="436" r="9"/><circle cx="278" cy="428" r="9"/></g>
+<text x="196" y="372">Ball tray</text>
+</g>
+<g class="hs2" data-k="panels">
+<rect class="o" x="360" y="40" width="110" height="440" rx="6" fill="#e4e6e8" stroke="#777" stroke-width="3"/>
+</g>
+<g class="hs2" data-k="belt">
+<rect class="o" x="378" y="60" width="74" height="380" fill="#2f6b4a" stroke="#1d4a32" stroke-width="2"/>
+<g stroke="#cfe3d6" stroke-width="4">
+<path d="M378 90 h74 M378 130 h74 M378 170 h74 M378 210 h74 M378 250 h74 M378 290 h74 M378 330 h74 M378 370 h74 M378 410 h74"/>
+</g>
+<g fill="#fff"><circle cx="400" cy="120" r="8"/><circle cx="426" cy="200" r="8"/><circle cx="404" cy="280" r="8"/><circle cx="430" cy="360" r="8"/><circle cx="410" cy="400" r="8"/></g>
+<text x="250" y="180">Conveyor belt</text><text x="250" y="198" style="font-size:12px;fill:#555">with ball ledges</text>
+</g>
+<g class="hs2" data-k="motor">
+<circle class="o" cx="415" cy="62" r="26" fill="#6e747a" stroke="#444" stroke-width="2"/><circle cx="415" cy="62" r="8" fill="#aaa"/>
+<text x="290" y="40">Motor (top)</text>
+</g>
+<g class="hs2" data-k="drum">
+<circle class="o" cx="415" cy="450" r="22" fill="#9aa0a6" stroke="#444" stroke-width="2"/>
+<path d="M384 466 v18 M446 466 v18" stroke="#333" stroke-width="5"/>
+<text x="480" y="470">Adjustable bottom drum</text><text x="480" y="488" style="font-size:12px;fill:#555">belt tension bolts</text>
+</g>
+<g class="hs2" data-k="chute">
+<path class="o" d="M470 44 L600 110 L592 126 L470 66 Z" fill="#d6d9dc" stroke="#666" stroke-width="3"/>
+<text x="500" y="38">Ball duct</text>
+</g>
+<g class="hs2" data-k="control">
+<rect class="o" x="306" y="230" width="52" height="78" rx="5" fill="#f3f3f3" stroke="#666" stroke-width="2"/>
+<circle cx="332" cy="256" r="9" fill="#1b8a3a"/><circle cx="332" cy="284" r="9" fill="#cc0033"/>
+<text x="180" y="262" style="font-size:13px">Control box</text><text x="166" y="278" style="font-size:12px;fill:#555">green start, red stop</text>
+</g>
+<g opacity=".55"><path d="M580 120 L770 120 L760 470 L590 470 Z" fill="#c9cdd1" stroke="#888" stroke-width="2"/><path d="M570 120 L640 70 H710 L780 120" fill="#d6d9dc" stroke="#888" stroke-width="2"/></g>
+<text x="620" y="420">Dispenser</text>
+<g class="hs2" data-k="sensor">
+<rect class="o" x="690" y="130" width="36" height="22" rx="4" fill="#1f62b8" stroke="#123c73" stroke-width="2"/>
+<path d="M690 141 h-60" stroke="#cc0033" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="640" y="176" style="font-size:13px">Full sensor</text>
+</g>
+</g>
+</svg>
+</div>
+<p class="note">How the three machines sit together: washer into the ball tray, up the belt, through the ball duct into the dispenser, with the full sensor watching the level.</p>
 <div class="band"><b class="t" style="color:#ffb3c4">Full?</b><div><b>Elevator and washer stopped by themselves?</b> Check the dispenser first. If it's full, the full sensor did its job. If it isn't full, the sensor may be dirty or blocked: see the troubleshooter.</div></div>
 <p class="note">Whether our washer is plugged into the elevator's outlet depends on how the range was set up. If pressing the elevator's green button doesn't start the washer too, they're on separate power.</p>
 </div></section>
@@ -161,7 +167,7 @@
 <footer><div class="wrap"><span>Rutgers University Golf Course · Driving range equipment tutorials</span><span>Sources: Range Servant elevator product page and user's manual</span></div></footer>
 
 <script>
-window.TUT={key:'re',machine:'Range Servant golf ball elevator (model and serial from plate: ________)',
+window.TUT={key:'re',DOTS:[["motor",51.7,7,"Motor (top)"],["panels",41,23,"Outer panels",1],["belt",52,33,"Conveyor belt"],["control",38.8,49,"Control box",1],["tray",62,77,"Ball tray"],["drum",49.6,87,"Bottom drum"]],machine:'Range Servant golf ball elevator (model and serial from plate: ________)',
 P:{
 tray:{n:"Ball tray",pn:["401100","401000","401010"],d:"Catches balls from the washer and feeds them onto the bottom of the belt. Its floor is a bottom plate with holes (401100) under a rubber mat (401000) held by an aluminum strip (401010).",w:"Dirt and grass packed in the tray, torn mat, balls piling up and not feeding.",f:"Clear dirt and grass from the tray each season, or sooner if balls back up. Replace a torn mat."},
 panels:{n:"Outer panels",pn:[],d:"Stainless and aluminum panels that enclose the belt. They keep hands away from the moving belt.",w:"Panel loose, missing screws, rattling.",f:"Refit and tighten. Never run the elevator with a panel off."},
