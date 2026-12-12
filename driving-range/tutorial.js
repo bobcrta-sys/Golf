@@ -63,12 +63,6 @@ $('#clr').addEventListener('click',()=>{Object.keys(ord).forEach(k=>delete ord[k
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#otxt').textContent);$('#cmsg').textContent='Copied. Paste it into an email to Range Servant.'}catch(err){$('#cmsg').textContent='Copy was blocked. Select the text above and copy it by hand.'}});
 renderParts();renderOrder();
 
-/* Quiz */
-const Q=D.Q,ans=[];
-const renderQuiz=()=>{$('#qz').innerHTML=Q.map((q,i)=>`<div class="qq"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>{let c='';if(ans[i]!==undefined){if(j===q[2])c='y';else if(j===ans[i])c='x'}return `<button data-qi="${i}" data-o="${j}" class="${c}" ${ans[i]!==undefined?'disabled':''}>${o}</button>`}).join('')}</div>${ans[i]!==undefined?`<div class="why">${ans[i]===q[2]?'Correct. ':'Not quite. '}${q[3]}</div>`:''}</div>`).join('');
- const n=ans.filter(v=>v!==undefined).length;$('#score').textContent=n===Q.length?`Score: ${Q.filter((q,i)=>ans[i]===q[2]).length} of ${Q.length}`:''};
-$('#qz').addEventListener('click',e=>{const b=e.target.closest('button[data-qi]');if(!b)return;ans[+b.dataset.qi]=+b.dataset.o;renderQuiz()});
-renderQuiz();
 
 if(D.extra)D.extra($,st);
 }

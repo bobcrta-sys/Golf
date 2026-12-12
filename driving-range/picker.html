@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Range picker: parts and support</title>
-<meta name="claude:search" content="Interactive staff training page for the Range Servant Heavy Duty 3-Gang golf ball picker used on a driving range. Staff click parts on a product photo to see part numbers, run a symptom troubleshooter, tick off a maintenance checklist, build a parts order list and take a short quiz. Scarlet and black university golf course styling, like an equipment service manual turned into a web tutorial.">
+<meta name="claude:search" content="Interactive staff training page for the Range Servant Heavy Duty 3-Gang golf ball picker used on a driving range. Staff click parts on a product photo to see part numbers, run a symptom troubleshooter, tick off a maintenance checklist, and build a parts order list. Scarlet and black university golf course styling, like an equipment service manual turned into a web tutorial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px}button:focu
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="rugc-logo-h.png" alt="Rutgers University Golf Course" width="1049" height="240"></a>
 <nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="closing.html">Closing checklist</a><a href="fixes.html">Fix-it guides</a><a href="picker.html" aria-current="page">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a><a href="hauler.html">Hauler</a></nav></div></header>
 <nav class="nav"><div class="wrap">
-<a href="#diagram">Parts photo</a><a href="#wheels">Wheels</a><a href="#fix">Troubleshooter</a><a href="#care">Maintenance</a><a href="#parts">Parts list &amp; order</a><a href="#support">Support</a><a href="#quiz">Quiz</a>
+<a href="#diagram">Parts photo</a><a href="#wheels">Wheels</a><a href="#fix">Troubleshooter</a><a href="#care">Maintenance</a><a href="#parts">Parts list &amp; order</a><a href="#support">Support</a>
 </div></nav>
 
 <style>
@@ -279,20 +279,6 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}td b{whit
 </div>
 </div></section>
 
-<style>
-.qz{max-width:760px}.qq{background:var(--pan);border-radius:12px;padding:18px;margin:14px 0}
-.qq .opts{display:grid;gap:8px;margin-top:10px}
-.qq .opts button{text-align:left;background:var(--bg);border:2px solid var(--line);color:var(--ink);padding:10px 14px}
-.qq .opts button.y{border-color:#1b8a3a;background:#1b8a3a;color:#fff}.qq .opts button.x{border-color:var(--sc);background:var(--sc);color:#fff}
-.qq .why{margin-top:8px;font-size:15px}.score{font-family:"Source Sans 3",Arial,sans-serif;font-size:26px}
-</style>
-<section id="quiz"><div class="wrap qz">
-<h2>Check yourself</h2>
-<p class="mut">Five questions every range attendant should be able to answer before running the picker.</p>
-<div id="qz"></div>
-<p class="score" id="score" aria-live="polite"></p>
-</div></section>
-
 <footer style="background:var(--sc);color:#fff;padding:22px 0"><div class="wrap" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:15px"><img src="rugc-logo-v-white.png" alt="Rutgers University Golf Course" width="271" height="388" style="height:56px;width:auto;display:block">
 <span>Rutgers University Golf Course · Driving range equipment tutorials</span><span>Source: Range Servant product page and Heavy Duty picker manual</span>
 </div></footer>
@@ -500,22 +486,6 @@ $('#clr').addEventListener('click',()=>{Object.keys(ord).forEach(k=>delete ord[k
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#otxt').textContent);$('#cmsg').textContent='Copied. Paste it into an email or the Range Servant contact form.'}catch(err){$('#cmsg').textContent='Copy was blocked. Select the text above and copy it by hand.'}});
 renderParts();renderOrder();
 
-/* ---------- Quiz ---------- */
-const Q=[
-["What speed should you drive while picking?",["3–4 mph","6–8 mph","12–15 mph"],1,"The manual recommends about 6–8 mph for every Heavy Duty model."],
-["What's the most air the front tire should hold?",["20 psi","35 psi","50 psi"],1,"Maximum 2.5 bar, which is about 35 psi."],
-["What must you do after every pick-up run?",["Grease every fitting","Clear debris from between the discs","Pressure-wash the whole machine"],1,"Stones, broken balls and pinecones left in the discs stop it picking."],
-["Balls are lifted but miss the basket. What do you check first?",["Tire pressure","The connecting rods","Cart speed"],1,"The manual's first check is for broken connecting rods, then the deflector."],
-["After a repair, how do you test the picker?",["Run it with full baskets","Test-drive with empty baskets","No test needed"],1,"Always test-drive without balls in the baskets after repairs or maintenance."]
-];
-const ans=[];
-const renderQuiz=()=>{
- $('#qz').innerHTML=Q.map((q,i)=>`<div class="qq"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>{let c='';if(ans[i]!==undefined){if(j===q[2])c='y';else if(j===ans[i])c='x'}return `<button data-qi="${i}" data-o="${j}" class="${c}" ${ans[i]!==undefined?'disabled':''}>${o}</button>`}).join('')}</div>${ans[i]!==undefined?`<div class="why">${ans[i]===q[2]?'Correct. ':'Not quite. '}${q[3]}</div>`:''}</div>`).join('');
- const n=ans.filter(v=>v!==undefined).length;
- $('#score').textContent=n===Q.length?`Score: ${Q.filter((q,i)=>ans[i]===q[2]).length} of ${Q.length}`:'';
-};
-$('#qz').addEventListener('click',e=>{const b=e.target.closest('button[data-qi]');if(!b)return;ans[+b.dataset.qi]=+b.dataset.o;renderQuiz()});
-renderQuiz();
 }
 </script>
 </body>

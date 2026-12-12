@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ball washer: parts and support</title>
-<meta name="claude:search" content="Interactive staff training page for the Range Servant RS-Revolution range ball washer. Staff tap parts on an illustrated washer, follow step-by-step service walkthroughs, check brush wear, troubleshoot faults, tick off a care checklist, build a parts order list and take a quiz. Scarlet and black university golf course styling, like an equipment service manual turned into a web tutorial.">
+<meta name="claude:search" content="Interactive staff training page for the Range Servant RS-Revolution range ball washer. Staff tap parts on an illustrated washer, follow step-by-step service walkthroughs, check brush wear, troubleshoot faults, tick off a care checklist, and build a parts order list. Scarlet and black university golf course styling, like an equipment service manual turned into a web tutorial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px}button:focu
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="rugc-logo-h.png" alt="Rutgers University Golf Course" width="1049" height="240"></a>
 <nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="closing.html">Closing checklist</a><a href="fixes.html">Fix-it guides</a><a href="picker.html">Range picker</a><a href="washer.html" aria-current="page">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a><a href="hauler.html">Hauler</a></nav></div></header>
 <nav class="nav"><div class="wrap">
-<a href="#parts-map">Parts map</a><a href="#how">How it works</a><a href="#service">Service guides</a><a href="#brush">Brush check</a><a href="#fix">Troubleshooter</a><a href="#care">Care</a><a href="#parts">Parts &amp; order</a><a href="#support">Support</a><a href="#quiz">Quiz</a>
+<a href="#parts-map">Parts map</a><a href="#how">How it works</a><a href="#service">Service guides</a><a href="#brush">Brush check</a><a href="#fix">Troubleshooter</a><a href="#care">Care</a><a href="#parts">Parts &amp; order</a><a href="#support">Support</a>
 </div></nav>
 
 <style>
@@ -268,20 +268,6 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}td b{whit
 </div>
 </div></section>
 
-<style>
-.qz{max-width:760px}.qq{background:var(--pan);border-radius:12px;padding:18px;margin:14px 0}
-.qq .opts{display:grid;gap:8px;margin-top:10px}
-.qq .opts button{text-align:left;background:var(--bg);border:2px solid var(--line);color:var(--ink);padding:10px 14px}
-.qq .opts button.y{border-color:#1b8a3a;background:#1b8a3a;color:#fff}.qq .opts button.x{border-color:var(--sc);background:var(--sc);color:#fff}
-.qq .why{margin-top:8px;font-size:15px}.score{font-family:"Source Sans 3",Arial,sans-serif;font-size:26px}
-</style>
-<section id="quiz"><div class="wrap qz">
-<h2>Check yourself</h2>
-<p class="mut">Six questions every range attendant should be able to answer before running the washer.</p>
-<div id="qz"></div>
-<p class="score" id="score" aria-live="polite"></p>
-</div></section>
-
 <footer style="background:var(--sc);color:#fff;padding:22px 0"><div class="wrap" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:15px"><img src="rugc-logo-v-white.png" alt="Rutgers University Golf Course" width="271" height="388" style="height:56px;width:auto;display:block">
 <span>Rutgers University Golf Course · Driving range equipment tutorials</span><span>Sources: Range Servant product page, owner's manual and service sheets</span>
 </div></footer>
@@ -444,20 +430,6 @@ $('#clr').addEventListener('click',()=>{Object.keys(ord).forEach(k=>delete ord[k
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#otxt').textContent);$('#cmsg').textContent='Copied. Paste it into an email to Range Servant.'}catch(err){$('#cmsg').textContent='Copy was blocked. Select the text above and copy it by hand.'}});
 renderParts();renderOrder();
 
-/* ---------- Quiz ---------- */
-const Q=[
-["What goes in the washer's water supply?",["Water with a little dish soap","Clean water, no additives","Water with ball-cleaning detergent"],1,"The manual says clean water only, with no additives."],
-["What do you do before adding balls?",["Start the washer","Fill the hopper to the top","Open the door"],0,"Start it first, and keep it running until it's empty of balls."],
-["Where should the breaker's yellow dial be set?",["5","8","10"],1,"Range Servant's sheet: align the 8 with the arrow, and never set it below 8."],
-["When is the brush worn out?",["When the gap to the rubber plate passes 35–37 mm","When it's a year old","When the bristles turn grey"],0,"The owner's manual's wear test is the brush-to-plate gap."],
-["You start the washer, no water comes out, and there's no click from the valve. What's wrong?",["The brush is worn","The solenoid valve is bad","The breaker dial is too high"],1,"No click at start-up means the water valve is defective."],
-["How often is the catch drawer emptied?",["Weekly","Once a season","Only when it overflows"],0,"Range Servant's sheet says pull out and dump the catch drawer weekly."]
-];
-const ans=[];
-const renderQuiz=()=>{$('#qz').innerHTML=Q.map((q,i)=>`<div class="qq"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>{let c='';if(ans[i]!==undefined){if(j===q[2])c='y';else if(j===ans[i])c='x'}return `<button data-qi="${i}" data-o="${j}" class="${c}" ${ans[i]!==undefined?'disabled':''}>${o}</button>`}).join('')}</div>${ans[i]!==undefined?`<div class="why">${ans[i]===q[2]?'Correct. ':'Not quite. '}${q[3]}</div>`:''}</div>`).join('');
- const n=ans.filter(v=>v!==undefined).length;$('#score').textContent=n===Q.length?`Score: ${Q.filter((q,i)=>ans[i]===q[2]).length} of ${Q.length}`:''};
-$('#qz').addEventListener('click',e=>{const b=e.target.closest('button[data-qi]');if(!b)return;ans[+b.dataset.qi]=+b.dataset.o;renderQuiz()});
-renderQuiz();
 }
 </script>
 </body>

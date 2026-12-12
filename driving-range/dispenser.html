@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ball dispenser: parts and support</title>
-<meta name="claude:search" content="Interactive staff training page for the Range Servant Ultima 20 dual golf ball dispenser run on tokens only. Staff tap parts on an illustrated dispenser, set balls per token with a knob helper, read the status lights, follow belt and photo-eye service steps, troubleshoot token and count problems, tick off a care checklist, build a parts order and take a quiz. Scarlet and black university golf course styling.">
+<meta name="claude:search" content="Interactive staff training page for the Range Servant Ultima 20 dual golf ball dispenser run on tokens only. Staff tap parts on an illustrated dispenser, set balls per token with a knob helper, read the status lights, follow belt and photo-eye service steps, troubleshoot token and count problems, tick off a care checklist, and build a parts order. Scarlet and black university golf course styling.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tutorial.css">
@@ -27,7 +27,7 @@
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="rugc-logo-h.png" alt="Rutgers University Golf Course" width="1049" height="240"></a>
 <nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="closing.html">Closing checklist</a><a href="fixes.html">Fix-it guides</a><a href="picker.html">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html" aria-current="page">Dispenser</a><a href="hauler.html">Hauler</a></nav></div></header>
 <nav class="nav"><div class="wrap">
-<a href="#parts-map">Parts map</a><a href="#how">How it works</a><a href="#count">Balls per token</a><a href="#lights">Status lights</a><a href="#service">Service guides</a><a href="#fix">Troubleshooter</a><a href="#care">Care</a><a href="#parts">Parts &amp; order</a><a href="#support">Support</a><a href="#quiz">Quiz</a>
+<a href="#parts-map">Parts map</a><a href="#how">How it works</a><a href="#count">Balls per token</a><a href="#lights">Status lights</a><a href="#service">Service guides</a><a href="#fix">Troubleshooter</a><a href="#care">Care</a><a href="#parts">Parts &amp; order</a><a href="#support">Support</a>
 </div></nav>
 
 <section class="hero" id="parts-map"><div class="wrap">
@@ -163,12 +163,6 @@
 </div>
 </div></section>
 
-<section id="quiz"><div class="wrap qz">
-<h2>Check yourself</h2>
-<p class="mut">Six questions every range attendant should be able to answer.</p>
-<div id="qz"></div><p class="score" id="score" aria-live="polite"></p>
-</div></section>
-
 <footer><div class="wrap"><img src="rugc-logo-v-white.png" alt="Rutgers University Golf Course" width="271" height="388" style="height:56px;width:auto;display:block"><span>Rutgers University Golf Course · Driving range equipment tutorials</span><span>Sources: Range Servant Ultima 20 product page, manual and service sheets</span></div></footer>
 
 <script>
@@ -232,14 +226,6 @@ LIST:[
 ["DJA0004","Shock absorber","2"],["DJM0057","Linking arm","2"],["DJM0080","Ball chute","2"],
 ["106610","Top lid, front","1"],["106550","Hinge","2"],["101900","Lock","1"],["101950","Latch","1"],["101960","Control box latch","1"],["101920","Spare keys","1"],
 ["Ask","Fuse, 2.5 A / 250 V","—"]
-],
-Q:[
-["A golfer's token went in, the red light came on, but no balls came out. What do you check?",["The token tray","For a jam or a stopped belt","The count knobs"],1,"Red means it's trying to dispense, so the token registered. Look for a jam or belt problem."],
-["The token tray is overflowing. What happens?",["Nothing","Tokens back up into the acceptor and stop registering","The dispenser gives free balls"],1,"Tokens fall into the collecting tray. When it's full, they back up."],
-["How do you clean the photocell?",["Hose it down","Cloth dampened with pure alcohol","Leave it alone"],1,"The manual: a cloth with pure alcohol. Never spray water on the electronics or motors."],
-["Correct belt tension is about…",["2 inches from the guard's center screw to the belt","As tight as it will go","Loose enough to sag"],0,"Range Servant's sheet: about 2 inches when pulled away from the guard."],
-["Setting the photo-eye: what should turn the amber light on?",["The back wall of the ball path","Your hand held against the back wall","Nothing at all"],1,"The back wall alone must not trigger it; a hand against the wall should."],
-["What fuse does the dispenser take?",["10 A","2.5 A / 250 V","Any fuse that fits"],1,"Replace only with 2.5 A / 250 V."]
 ],
 extra:($,st)=>{
  const knob=(d,lab,sub)=>{const a=-135+d*30;return `<div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#2a2a2a" stroke="#555" stroke-width="2"/>${[...Array(10)].map((_,i)=>{const r=(-135+i*30)*Math.PI/180;return `<text x="${60+44*Math.sin(r)}" y="${64-44*Math.cos(r)}" text-anchor="middle" font-size="11" font-weight="700" fill="${i===d?'#ff5c7f':'#999'}">${i}</text>`}).join('')}<circle cx="60" cy="60" r="28" fill="#d6d9dc" stroke="#888" stroke-width="2"/><g transform="rotate(${a} 60 60)"><path d="M60 60 V36" stroke="#cc0033" stroke-width="6" stroke-linecap="round"/><path d="M50 60 h20" stroke="#555" stroke-width="3"/></g></svg><b>${lab}: ${d}</b><span>${sub}</span></div>`};

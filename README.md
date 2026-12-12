@@ -14,6 +14,6 @@ Interactive staff tutorials for the driving range equipment, in [`driving-range/
 - Nightly closing checklist for the Practice & Teaching Area, with an emailed report
 - Fix-it guides: a searchable library of short step-by-step fixes for all four machines
 
-Each page covers the parts, step-by-step service guides, a troubleshooter, care checklists, a parts order builder, Range Servant support contacts and a short quiz. Start at `driving-range/index.html`.
+Each page covers the parts, step-by-step service guides, a troubleshooter, care checklists, a parts order builder and support contacts. Start at `driving-range/index.html`.
 
 The pages are plain HTML, CSS and JavaScript with no build step. With GitHub Pages turned on for this repository, the site is served at `/driving-range/`.
