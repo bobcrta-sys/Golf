@@ -292,7 +292,7 @@ const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 /* ---------- Parts data ---------- */
 const P={
 hitch:{n:"Female ball hitch",pn:["305300"],q:"Pair on the A-frame",d:"Connects the A-frame to the cart's ball. The A-frame ball fitting needs grease.",w:"Sloppy fit on the cart ball, cracks, or the picker clunking when you start and stop."},
-aframe:{n:"A-frame, complete",pn:["305001"],q:"1",d:"Single-pivot tow frame that lets each gang follow the cart and back up without jack-knifing.",w:"Bent tubes, a stiff or dry pivot, cracked welds."},
+aframe:{n:"A-frame, complete",pn:["305001","01130","02102"],q:"1 (held by 10 M10x60 bolts with M10 locknuts)",d:"Single-pivot tow frame that lets each gang follow the cart and back up without jack-knifing. It's held together by ten M10x60 bolts (01130) with M10 locknuts (02102). Our bolts sometimes break, usually after working loose.",w:"Loose or missing bolts, a locknut that spins on freely, bent tubes, a stiff or dry pivot, cracked welds, bolt holes worn oval.",x:["305101","305200"]},
 beam:{n:"HD main beam",pn:["313100"],q:"1",d:"Cross beam that the three gangs pin to with cotter and split pins.",w:"Missing cotter or split pins, worn pin holes, rust at the frame connection points."},
 frame:{n:"Welded gang frame",pn:["310201"],q:"3",d:"The galvanized frame of each gang. A complete Multiflex picker section (frame, roller and baskets) is part 310060.",w:"Bent frame, cracked welds, chain link between sections too tight or broken.",x:["310060"]},
 roller:{n:"Complete Multiflex pick-up roller",pn:["PDM0094"],q:"3 (one per gang)",d:"The rotating roller of polyurethane discs that squeezes balls up and off the turf. Rides on a short axle (PDM0057) with sealed-bearing end flanges (PDM0095).",w:"Roller won't spin freely, grinding or wobble at the ends (bearing), debris jammed between discs.",x:["PDM0057","PDM0095"]},
@@ -307,7 +307,7 @@ const LIST=[
 ["PDM0094","Complete Multiflex pick-up roller","3"],["312052","Multiflex disc","42 (14 per roller)"],
 ["302040","Rubber end disc","Per roller"],["PDM0095","End flange with sealed bearing","Per roller"],["PDM0057","Short axle","Per roller"],
 ["OFM0012","Plastic picker basket","6"],["300400","Metal picker basket","6"],["970056","Ball guide / deflector","Per gang"],
-["313100","HD main beam","1"],["305001","A-frame, complete","1"],["305300","Female ball hitch","2"],
+["313100","HD main beam","1"],["305001","A-frame, complete","1"],["305300","Female ball hitch","2"],["01130","A-frame bolt M10x60","10 (keep spares)"],["02102","A-frame locknut M10","10 (keep spares)"],["305101","A-frame front (HD)","1"],["305200","A-frame extension arm","2"],
 ["303200","HD castor with wheel, complete","Per gang"],["303210","HD castor only (no wheel)","Per gang"],["303220","HD wheel, complete (tire and tube)","Per gang"],["303240","HD tire","Per wheel"],["303250","HD tube","Per wheel"]
 ];
 
@@ -426,6 +426,7 @@ const T=[
  ["Call Range Servant","For disc or roller replacement, call 800-878-8050 with photos and part numbers. Ask them to walk you through the swap."]]},
 {s:"Jerks, clunks or wanders behind the cart",c:[
  ["Check the hitch","Make sure the female ball hitch (305300) is fully seated and locked on the cart ball."],
+ ["Check the A-frame bolts","Put a wrench on all ten M10 bolts. A loose or broken bolt lets the frame rock and clunk. See the fix-it guide \"Replace a broken A-frame bolt\"."],
  ["Grease the A-frame ball fitting","A dry pivot makes the picker jerk on turns."],
  ["Check the cotter and split pins","Every section should be pinned to the main beam. Replace missing pins before driving."],
  ["Check the chain links","The nut on each chain link must not be so tight that the chain can't move."]]}
@@ -448,6 +449,7 @@ renderSyms();renderSteps();
 /* ---------- Maintenance ---------- */
 const M=[
 {t:"After every run",k:"run",i:["Remove stones, broken balls and pinecones from between the discs","Empty all six baskets","Look over discs, baskets and connecting rods for damage"]},
+{t:"Weekly",k:"wk",i:["Put a wrench on all 10 A-frame bolts; tighten any that turn","Replace any locknut that spins on by hand","Look for cracked welds, bent tubes and oval bolt holes on the A-frame"]},
 {t:"Monthly",k:"mon",i:["Hose down the baskets and rollers to remove gravel and sand","If synthetic fertilizer was applied, wash the whole machine","Check front tire pressure (max 35 psi)"]},
 {t:"Each season",k:"sea",i:["Check that the locking nuts are tight","Inspect the vibration damper and every disc; replace cracked ones","Lubricate nuts and bolts; replace any rusted ones","Grease all fittings (list below)","Clean thoroughly before winter storage; store frost-free"]}
 ];
