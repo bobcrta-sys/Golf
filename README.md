@@ -10,6 +10,7 @@ Interactive staff tutorials for the driving range equipment, in [`driving-range/
 - Ball washer (RS-Revolution)
 - Ball elevator
 - Ball dispenser (Ultima 20, token only)
+- Cushman Hauler 1200X (gas), the utility vehicle that pulls the picker
 - Fix-it guides: a searchable library of short step-by-step fixes for all four machines
 
 Each page covers the parts, step-by-step service guides, a troubleshooter, care checklists, a parts order builder, Range Servant support contacts and a short quiz. Start at `driving-range/index.html`.

@@ -38,7 +38,7 @@
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="rugc-logo-h.png" alt="Rutgers University Golf Course" width="1049" height="240"></a>
-<nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="fixes.html" aria-current="page">Fix-it guides</a><a href="picker.html">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a></nav></div></header>
+<nav class="eq" aria-label="Equipment"><a href="index.html">All tutorials</a><a href="fixes.html" aria-current="page">Fix-it guides</a><a href="picker.html">Range picker</a><a href="washer.html">Ball washer</a><a href="elevator.html">Elevator</a><a href="dispenser.html">Dispenser</a><a href="hauler.html">Hauler</a></nav></div></header>
 
 <section class="fh"><div class="wrap">
 <h1>Fix-it guides</h1>
@@ -59,7 +59,8 @@
 {
 const $=s=>document.querySelector(s);
 const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const MN={picker:"Range picker",washer:"Ball washer",elevator:"Elevator",dispenser:"Dispenser"};
+const MN={picker:"Range picker",washer:"Ball washer",elevator:"Elevator",dispenser:"Dispenser",hauler:"Cushman Hauler"};
+const OFF_H="Park on level ground, set the park brake, turn the key off and let the engine cool.";
 const LV=["Any staff","Trained staff","Manager"];
 const OFF_P="Unhitch the picker from the cart, set the cart's parking brake and turn the cart off.";
 const OFF_W="Turn the washer off and disconnect its power.";
@@ -101,6 +102,25 @@ parts:"OFM0012 plastic basket · 300400 metal basket",src:"Range Servant manual 
 {id:"picker-wash",m:"picker",t:"Wash down the picker",lv:0,min:20,tools:"Hose",kw:"wash clean dirt sand gravel fertilizer",safe:"",
 st:[["Park on the wash pad and unhitch",OFF_P],["Empty the baskets",""],["Hose the baskets and rollers","Wash out gravel and sand."],["Do it monthly","If fertilizer has been put down, clean the whole machine thoroughly at least monthly."]],
 parts:"",src:"Range Servant manual: monthly.",tut:"picker.html#care"},
+/* ---------- Hauler ---------- */
+{id:"hauler-wont-start",m:"hauler",t:"Hauler won't start",lv:0,min:10,tools:"None",kw:"wont start dead battery crank hauler cushman",safe:"Never jump-start the Hauler: once the engine fires, it drives off.",
+st:[["Check the basics","Key on, direction selector set, park brake on, then press the accelerator: the Hauler starts when you press it."],["Fuel","Make sure there's fuel (87 octane minimum)."],["Battery","No crank at all: the battery is likely flat. Charge it with a 12 V charger rated 10 amps or less. Do not jump-start."],["Fuse","Check the 15 A fuse under the driver's side of the seat."],["Still nothing","Tag it out and call the Cushman dealer."]],
+parts:"18392-G1 fuse 15 A · 25523-G3 spark plug",src:"Cushman Hauler 1200X owner's guide.",tut:"hauler.html#fix"},
+{id:"hauler-oil",m:"hauler",t:"Check and top up engine oil",lv:0,min:10,tools:"Rag, 10W-30 oil",kw:"oil level dipstick low oil light hauler",safe:"Engine parts are hot. Don't overfill.",
+st:[["Park it warm and level",OFF_H.replace(" and let the engine cool","")],["Let the oil drain down","Wait a few minutes before checking."],["Read the dipstick","Lift the bed, pull the dipstick, wipe, reinsert fully, read."],["Top up a little at a time","Total capacity is 1.4 US qt. Overfilling makes it smoke and fouls the plug."]],
+parts:"26591-G01 oil filter",src:"Cushman Hauler 1200X owner's guide.",tut:"hauler.html#service"},
+{id:"hauler-belt",m:"hauler",t:"Squealing: adjust the starter/generator belt",lv:1,min:20,tools:"Belt tension gauge, 3/4\" wrench, two 9/16\" wrenches, 3/8\" ratchet",kw:"squeal vibration belt starter generator hauler",safe:"",
+st:[["Make it safe",OFF_H],["Check the tension","Halfway between pulleys: used belt 75–80 lb (max 1/2 in deflection), new belt 90–110 lb (max 3/8 in)."],["Loosen the pivot bolt","On the starter/generator."],["Set the adjusting nut","Hold the lower nut, loosen the upper jam nut, move the lower nut until the tension is right."],["Lock it","Tighten the jam nut against the lower nut, tighten the pivot bolt, re-check."]],
+parts:"606138 starter/generator belt",src:"Cushman Hauler 1200X owner's guide.",tut:"hauler.html#service"},
+{id:"hauler-overheat",m:"hauler",t:"Overheating: clean the cooling fins",lv:0,min:15,tools:"Brush, gloves",kw:"overheat hot smell grass fins cooling hauler",safe:"Let the engine cool completely first. Packed debris near the engine can catch fire.",
+st:[["Make it safe",OFF_H],["Lift the bed","Reach the engine."],["Clear the fins and blower housing","Brush out grass and dirt."],["Clear the air intake","And check the air filter (28463-G01)."],["Clear the muffler area","Remove anything that could burn."]],
+parts:"28463-G01 air filter",src:"Cushman Hauler 1200X owner's guide.",tut:"hauler.html#fix"},
+{id:"hauler-brake-test",m:"hauler",t:"Monthly brake test",lv:1,min:10,tools:"Tape measure, ground marker",kw:"brake test stopping distance hauler",safe:"Test only on a flat, dry, paved spot with nobody nearby.",
+st:[["Set a standard once","Test a Hauler known to be good and record its stopping distance."],["Drive at full speed to the marker",""],["Latch the brake at the marker","Press the pedal quickly to latch the park brake, take your foot off."],["Measure","More than 4 ft past the standard, or pulling to one side, is a fail: test again."],["Two fails","Take it out of service and call the dealer."]],
+parts:"",src:"Cushman Hauler 1200X owner's guide.",tut:"hauler.html#service"},
+{id:"hauler-wheel",m:"hauler",t:"Flat tire or wheel off",lv:1,min:30,tools:"3/4\" impact socket, torque wrench, tire plug kit",kw:"flat tire wheel lug nuts puncture hauler",safe:"Never go over the sidewall's maximum pressure: small tires overinflate in seconds. Use impact-rated sockets.",
+st:[["Lift it safely","Lift at the frame's flat section, the rear axle end or the front axle center; support it."],["Plug a tread puncture","The owner's guide recommends a commercial tire plug for tread punctures."],["Inflate carefully","All four tires at the same pressure, never above the sidewall maximum."],["Refit the wheel","Valve stem out; the sidewall arrow points the way the wheel turns forward."],["Torque the lug nuts","Cross pattern, 20 ft-lb steps, to 50–85 ft-lb. Never over 85."]],
+parts:"",src:"Cushman Hauler 1200X owner's guide.",tut:"hauler.html#service"},
 /* ---------- Washer ---------- */
 {id:"washer-breaker",m:"washer",t:"Washer stopped: reset the breaker",lv:0,min:5,tools:"None",kw:"stopped tripped breaker wont start dead",safe:"If it trips again straight away, stop. Don't keep resetting it.",
 st:[["Check the dispenser","If the washer is plugged into the elevator's outlet, it stops when the dispenser is full. That's normal."],["Turn the knob off, then on","The black knob on the switch box is the breaker."],["Run it empty first","Let it run a few seconds with no balls."],["If it trips again","Disconnect power and do the \"Clear a jam\" guide, then call a manager to check the yellow dial is on 8."]],
