@@ -9,9 +9,9 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 /* Parts map */
 const pick=k=>{document.querySelectorAll('.hs').forEach(h=>h.classList.toggle('on',h.dataset.k===k));const p=D.P[k];if(!p)return;
  $('#info').innerHTML=`<h3>${p.n}</h3>${p.pn.map(n=>`<span class="pn">${n}</span>`).join('')||'<span class="note" style="color:#666">No part number in the manual</span>'}<p><b>What it does:</b> ${p.d}</p><p><b>Signs of trouble:</b> ${p.w}</p><p><b>Fix:</b> ${p.f}</p>${p.pn[0]?`<button class="pri" data-add="${esc(p.pn[0])}">Add ${p.pn[0]} to order list</button>`:''}`};
-const svg=document.querySelector('.ill svg');
-if(svg){svg.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h)pick(h.dataset.k)});
-svg.addEventListener('keydown',e=>{const h=e.target.closest('.hs');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(h.dataset.k)}});}
+if(D.DOTS){const box=document.querySelector('#dots');if(box)box.innerHTML=D.DOTS.map(d=>`<button class="hs dot ${d[4]?'l':''}" data-k="${d[0]}" style="left:${d[1]}%;top:${d[2]}%" aria-label="${d[3]}"><i></i><span>${d[3]}</span></button>`).join('')}
+document.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h)pick(h.dataset.k)});
+document.addEventListener('keydown',e=>{const h=e.target.closest('g.hs');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(h.dataset.k)}});
 
 /* Service guides */
 const G=D.G;let gk=Object.keys(G)[0],ws=0;
