@@ -45,6 +45,12 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px}button:focu
 .ill{background:#fff;border-radius:14px;padding:8px}.ill svg{width:100%;height:auto;display:block}
 .hs{cursor:pointer}.hs:focus{outline:none}.hs .o{transition:stroke .15s}.hs:hover .o,.hs.on .o,.hs:focus-visible .o{stroke:#cc0033;stroke-width:4}
 .ill text{font:700 14px "Source Sans 3",sans-serif;fill:#161616}
+.dot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;background:none;border:0;padding:0;min-height:0;cursor:pointer}
+.dot i{width:24px;height:24px;border-radius:50%;background:var(--sc);border:3px solid #fff;box-shadow:0 0 0 2px var(--sc),0 2px 8px rgba(0,0,0,.45);transition:transform .15s}
+.dot span{position:absolute;left:28px;background:#111;color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap}.dot.l span{left:auto;right:28px}
+.dot:hover i,.dot.on i{transform:scale(1.25);background:#111;box-shadow:0 0 0 2px #fff}.dot.on span{background:var(--sc)}
+.xtra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px;color:#bbb}.xtra button{background:#222;border:1px solid #444;color:#fff;padding:6px 12px;min-height:40px;font-size:14px}.xtra button.on{background:var(--sc);border-color:var(--sc)}
+@media(max-width:560px){.dot span{display:none}}
 .info{background:#fff;color:#161616;border-radius:12px;padding:16px 18px;margin-top:12px;border-left:6px solid var(--sc);min-height:170px}
 .info h3{margin:0 0 4px}.pn{display:inline-block;background:#161616;color:#fff;font-weight:700;padding:2px 10px;border-radius:5px;margin:2px 6px 6px 0;font-size:15px}
 .info p{margin:6px 0;font-size:16px;color:#333}.pri{background:var(--sc);color:#fff;border:0;padding:8px 16px;font-weight:700}
@@ -61,81 +67,13 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px}button:focu
 <p class="note" style="color:#aaa;margin-top:14px">Start the washer before adding balls, and keep it running until every ball is out.</p>
 </div>
 <div>
-<div class="ill">
-<svg viewBox="0 0 800 470" role="img" aria-label="Illustrated side view of the ball washer with clickable parts">
-<g stroke-linejoin="round" stroke-linecap="round">
-<path d="M30 448 H770" stroke="#bbb" stroke-width="3"/>
-<g class="hs" data-k="frame" tabindex="0">
-<path class="o" d="M250 320 L210 440 M550 320 L590 440 M232 390 H570" stroke="#9aa0a6" stroke-width="12" fill="none"/>
-<rect class="o" x="186" y="436" width="50" height="12" fill="#7d8389" stroke="#555" stroke-width="2"/><rect class="o" x="564" y="436" width="50" height="12" fill="#7d8389" stroke="#555" stroke-width="2"/><rect x="376" y="436" width="50" height="12" fill="#7d8389"/>
-<text x="616" y="430">Stand &amp; 6 feet</text>
-</g>
-<g class="hs" data-k="motor" tabindex="0">
-<rect class="o" x="440" y="300" width="150" height="66" rx="12" fill="#6e747a" stroke="#444" stroke-width="2"/>
-<rect x="520" y="284" width="40" height="18" rx="3" fill="#555"/><path d="M590 333 h26" stroke="#444" stroke-width="10"/>
-<text x="600" y="378">Motor (behind)</text>
-</g>
-<g class="hs" data-k="drum" tabindex="0">
-<circle class="o" cx="400" cy="215" r="135" fill="#c9cdd1" stroke="#666" stroke-width="3"/>
-<circle cx="400" cy="85" r="7" fill="#7d8389" stroke="#444" stroke-width="2"/><circle cx="400" cy="345" r="7" fill="#7d8389" stroke="#444" stroke-width="2"/>
-<text x="412" y="70">13 mm door bolts</text>
-</g>
-<g class="hs" data-k="plate" tabindex="0">
-<circle class="o" cx="400" cy="215" r="108" fill="#2b2b2b" stroke="#111" stroke-width="2"/>
-<circle cx="400" cy="215" r="84" fill="none" stroke="#3d3d3d" stroke-width="10"/><circle cx="400" cy="215" r="58" fill="none" stroke="#3d3d3d" stroke-width="10"/>
-<circle cx="400" cy="215" r="22" fill="#b8bcc0" stroke="#666" stroke-width="2"/>
-</g>
-<g class="hs" data-k="brush" tabindex="0">
-<path class="o" d="M400 107 A108 108 0 0 1 508 215 L482 215 A82 82 0 0 0 400 133 Z" fill="#f2f2f2" stroke="#999" stroke-width="2"/>
-<g fill="#e3c76b"><circle cx="452" cy="148" r="9"/><circle cx="476" cy="178" r="9"/><circle cx="426" cy="128" r="9"/></g>
-<text x="520" y="200">Brush (19")</text>
-</g>
-<text x="360" y="292" style="fill:#fff">Rubber plate</text>
-<g class="hs" data-k="hopper" tabindex="0">
-<path class="o" d="M70 40 H300 L282 150 H240 Z" fill="#d6d9dc" stroke="#666" stroke-width="3"/>
-<g fill="#e3c76b"><circle cx="120" cy="58" r="9"/><circle cx="142" cy="62" r="9"/><circle cx="166" cy="58" r="9"/><circle cx="190" cy="64" r="9"/><circle cx="214" cy="58" r="9"/><circle cx="238" cy="62" r="9"/><circle cx="262" cy="58" r="9"/></g>
-<path d="M282 150 Q320 160 300 196" stroke="#9aa0a6" stroke-width="14" fill="none"/>
-<text x="40" y="28">Hopper / ball tray</text>
-</g>
-<g class="hs" data-k="agitator" tabindex="0">
-<rect class="o" x="236" y="104" width="40" height="30" rx="5" fill="#f2c200" stroke="#8a6d00" stroke-width="2"/>
-<text x="120" y="126">Agitator</text>
-</g>
-<g class="hs" data-k="spray" tabindex="0">
-<path d="M610 110 H330 V128" stroke="#2f7fd6" stroke-width="6" fill="none"/>
-<path d="M440 110 V100 H400 V92" stroke="#2f7fd6" stroke-width="6" fill="none"/>
-<path class="o" d="M322 128 h16 l-4 14 h-8z" fill="#9aa0a6" stroke="#555" stroke-width="2"/>
-<path d="M330 146 l-8 18 M330 146 l0 20 M330 146 l8 18" stroke="#2f7fd6" stroke-width="2"/>
-<text x="250" y="96" style="font-size:13px">Pre-spray</text>
-</g>
-<g class="hs" data-k="nozzle" tabindex="0">
-<circle class="o" cx="400" cy="92" r="10" fill="#e5e5e5" stroke="#555" stroke-width="2"/>
-<text x="452" y="96" style="font-size:13px">Main nozzle</text>
-</g>
-<g class="hs" data-k="solenoid" tabindex="0">
-<rect class="o" x="604" y="92" width="48" height="38" rx="5" fill="#1f62b8" stroke="#123c73" stroke-width="2"/>
-<rect x="652" y="102" width="40" height="18" fill="#c9a227"/><path d="M692 111 h50" stroke="#333" stroke-width="10"/>
-<text x="610" y="80">Solenoid valve &amp; filter</text><text x="700" y="140" style="font-size:13px">½" hose in</text>
-</g>
-<g class="hs" data-k="chute" tabindex="0">
-<path class="o" d="M520 270 L700 350 L690 372 L508 292 Z" fill="#d6d9dc" stroke="#666" stroke-width="3"/>
-<g fill="#ffffff" stroke="#bbb"><circle cx="716" cy="362" r="9"/><circle cx="738" cy="372" r="9"/></g>
-<text x="660" y="324">Discharge</text>
-</g>
-<g class="hs" data-k="drawer" tabindex="0">
-<rect class="o" x="340" y="356" width="120" height="30" rx="4" fill="#a7adb3" stroke="#555" stroke-width="2"/>
-<text x="250" y="414">Catch drawer (dirt box)</text>
-</g>
-<g class="hs" data-k="breaker" tabindex="0">
-<rect class="o" x="120" y="230" width="64" height="96" rx="6" fill="#f3f3f3" stroke="#666" stroke-width="2"/>
-<circle cx="152" cy="268" r="20" fill="#222"/><rect x="148" y="250" width="8" height="18" fill="#fff"/><circle cx="140" cy="300" r="6" fill="#f2c200"/>
-<text x="38" y="222">On/off switch &amp; breaker</text>
-</g>
-</g>
-</svg>
+<div class="ill" style="position:relative;padding:0;overflow:hidden">
+<img src="washer-open.jpg" width="781" height="768" alt="RS-Revolution washer opened: black rubber plate with balls, white brush in the open door, blue water line, catch drawer underneath and galvanized stand" style="width:100%;height:auto;display:block">
+<div id="dots"></div>
 </div>
-<div class="info" id="info" aria-live="polite"><h3>Pick a part</h3><p>Tap or tab to any part on the drawing: hopper, agitator, nozzles, solenoid valve, drum, brush, rubber plate, motor, switch and breaker, discharge, catch drawer or stand.</p></div>
-<p class="note" style="color:#aaa">Illustration, not to scale. The washer's own layout may differ slightly; part numbers are from the BT-1950 parts list in the Range Servant owner's manual.</p>
+<div class="xtra">Not visible in the photo: <button class="hs" data-k="motor">Motor (behind)</button><button class="hs" data-k="breaker">On/off switch &amp; breaker</button></div>
+<div class="info" id="info" aria-live="polite"><h3>Pick a part</h3><p>Tap a red dot on the photo: rubber plate, brush, agitator, nozzle, water line, solenoid valve, door, discharge, catch drawer or stand. The motor and switch are behind, so they have buttons under the photo.</p></div>
+<p class="note" style="color:#aaa">The washer opened up, as for the 90-day service. Part numbers are from the BT-1950 parts list in the Range Servant owner's manual.</p>
 </div>
 </div></section>
 
@@ -152,7 +90,7 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px}button:focu
 <div class="flow">
 <div><img class="fimg" src="washer-feed.jpg" width="100" height="100" alt="Agitator feeding balls from the hopper into the washer"><b>1</b><h3>Hopper and agitator</h3><p>Balls are tipped into the 800-ball hopper. The agitator feeds them into the washer at a steady rate so it never jams.</p></div>
 <div><img class="fimg" src="washer-clean.jpg" width="100" height="100" alt="Washer water lines and spray nozzles"><b>2</b><h3>Pre-spray</h3><p>A fresh-water pre-spray wets the balls as they enter, loosening mud and grass.</p></div>
-<div><img class="fimg" src="washer-brush.jpg" width="100" height="100" alt="Washer opened to show the rubber plate and the brush in the door"><b>3</b><h3>Brush and rubber plate</h3><p>The motor turns the rubber plate. Balls roll between it and the 19" brush while the main nozzle blasts water on them. No belts or pulleys to adjust.</p></div>
+<div><img class="fimg" src="washer-open.jpg" width="100" height="100" alt="Washer opened to show the rubber plate and the brush in the door"><b>3</b><h3>Brush and rubber plate</h3><p>The motor turns the rubber plate. Balls roll between it and the 19" brush while the main nozzle blasts water on them. No belts or pulleys to adjust.</p></div>
 <div><b>4</b><h3>Discharge and drawer</h3><p>Clean balls leave through the discharge chute. Dirt and grit drop into the catch drawer underneath; dirty water goes out the drain.</p></div>
 </div>
 </div></section>
@@ -356,13 +294,13 @@ chute:{n:"Discharge chute",pn:[],d:"Clean balls leave here at an 18-inch dischar
 drawer:{n:"Catch drawer (dirt box)",pn:[],d:"Slides out from underneath and collects grit, grass and broken tees. A 50 mm drain on the dirt box carries waste water away.",w:"Overflowing drawer, water backing up, drain pipe pulled off.",f:"Pull it out and dump it weekly, or whenever it's full. Push the drain pipe fully onto the dirt box outlet."},
 frame:{n:"Stand and feet",pn:[],d:"Galvanized stand. The washer must sit level, under a roof, with all six feet bolted down.",w:"Washer rocks or walks when running, loose foot bolts.",f:"Re-tighten every foot bolt to the foundation."}
 };
+const DOTS=[["hopper",89.6,14.3,"Ball inlet (hopper mounts here)",1],["nozzle",33.5,21,"Main nozzle",1],["spray",54,22.6,"Blue water line"],["solenoid",19.8,34,"Solenoid valve",1],["agitator",46.7,34.5,"Agitator (yellow flap)"],["brush",77,40,"Brush (19\")",1],["drum",62.5,47,"Door hinge"],["plate",36,52,"Rubber plate"],["chute",16.6,42,"Discharge",1],["drawer",51,73,"Catch drawer"],["frame",8,80,"Stand & feet"]];
+document.querySelector('#dots').innerHTML=DOTS.map(d=>`<button class="hs dot ${d[4]?'l':''}" data-k="${d[0]}" style="left:${d[1]}%;top:${d[2]}%" aria-label="${d[3]}"><i></i><span>${d[3]}</span></button>`).join('');
 const H=document.querySelectorAll('.hs');
-const IMG={agitator:['washer-feed.jpg','Agitator in the hopper throat'],hopper:['washer-feed.jpg','Agitator in the hopper throat'],spray:['washer-clean.jpg','Water lines and spray nozzles'],nozzle:['washer-clean.jpg','Water lines and spray nozzles'],solenoid:['washer-clean.jpg','Water lines and spray nozzles'],brush:['washer-brush.jpg','Washer opened: rubber plate and brush'],plate:['washer-brush.jpg','Washer opened: rubber plate and brush'],drum:['washer-brush.jpg','Washer opened: rubber plate and brush']};
+const IMG={agitator:['washer-feed.jpg','Agitator in the hopper throat'],hopper:['washer-feed.jpg','Agitator in the hopper throat'],spray:['washer-clean.jpg','Water lines and spray nozzles'],nozzle:['washer-clean.jpg','Water lines and spray nozzles'],solenoid:['washer-clean.jpg','Water lines and spray nozzles'],brush:['washer-open.jpg','Washer opened: rubber plate and brush'],plate:['washer-open.jpg','Washer opened: rubber plate and brush'],drum:['washer-open.jpg','Washer opened: rubber plate and brush']};
 const pick=k=>{H.forEach(h=>h.classList.toggle('on',h.dataset.k===k));const p=P[k];
  $('#info').innerHTML=`${IMG[k]?`<img class="pimg" src="${IMG[k][0]}" width="100" height="100" alt="${IMG[k][1]}">`:''}<h3>${p.n}</h3>${p.pn.map(n=>`<span class="pn">${n}</span>`).join('')||'<span class="note" style="color:#666">No part number in the manual</span>'}<p><b>What it does:</b> ${p.d}</p><p><b>Signs of trouble:</b> ${p.w}</p><p><b>Fix:</b> ${p.f}</p>${p.pn[0]?`<button class="pri" data-add="${p.pn[0]}">Add ${p.pn[0]} to order list</button>`:''}`};
-const svg=document.querySelector('.ill svg');
-svg.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h)pick(h.dataset.k)});
-svg.addEventListener('keydown',e=>{const h=e.target.closest('.hs');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(h.dataset.k)}});
+document.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h)pick(h.dataset.k)});
 
 /* ---------- Service walkthroughs ---------- */
 const box=(x,y,w,h,f='#c9cdd1')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="#555" stroke-width="2"/>`;
